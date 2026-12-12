@@ -1,0 +1,76 @@
+{"text": "kamar kos saya 3x3 meter", "expect": null, "slots": {"place": "kos", "room_area_m2": 9.0}}
+{"text": "kos 2,5 x 3 m", "expect": null, "slots": {"place": "kos", "room_area_m2": 7.5}}
+{"text": "lantai kosong cuma 2 m2", "expect": null, "slots": {"floor_area_m2": 2.0}}
+{"text": "ruang gerak sekitar 1,5 meter persegi", "expect": null, "slots": {"floor_area_m2": 1.5}}
+{"text": "luas kamar 9 m²", "expect": null, "slots": {"room_area_m2": 9.0}}
+{"text": "area kosong 1 x 2 meter", "expect": null, "slots": {"floor_area_m2": 2.0}}
+{"text": "tiga kali tiga meter", "expect": null, "slots": {"room_area_m2": 9.0}}
+{"text": "2.5", "expect": "space", "slots": {"floor_area_m2": 2.5}}
+{"text": "plafon 2,3 m", "expect": null, "slots": {"ceiling_m": 2.3}}
+{"text": "tinggi plafon 240 cm", "expect": null, "slots": {"ceiling_m": 2.4}}
+{"text": "plafonnya rendah", "expect": null, "slots": {"ceiling_m": 2.2}}
+{"text": "saya latihan di gym", "expect": null, "slots": {"place": "gym"}}
+{"text": "di rumah, ruang luas", "expect": null, "slots": {"place": "rumah"}}
+{"text": "lagi di hotel", "expect": null, "slots": {"place": "hotel"}}
+{"text": "di taman dekat rumah", "expect": null, "slots": {"place": "luar"}}
+{"text": "tidak boleh berisik karena tetangga", "expect": null, "slots": {"noise_tolerance": 1}}
+{"text": "boleh berisik kok", "expect": null, "slots": {"noise_tolerance": 3}}
+{"text": "punya resistance band dan dumbbell", "expect": null, "slots": {"equipment_add": ["Equip_AdjustableDumbbell", "Equip_ResistanceBand"]}}
+{"text": "cuma ada karet", "expect": null, "slots": {"equipment_add": ["Equip_ResistanceBand"]}}
+{"text": "ada matras sama kursi", "expect": null, "slots": {"equipment_add": ["Equip_ExerciseMat", "Equip_SturdyChairOrBedEdge"]}}
+{"text": "tanpa alat", "expect": null, "slots": {"equipment": []}}
+{"text": "tidak punya alat apa-apa", "expect": null, "slots": {"equipment": []}}
+{"text": "nggak ada", "expect": "equipment", "slots": {"equipment": []}}
+{"text": "saya tidak punya dumbbell", "expect": null, "slots": {"equipment_remove": ["Equip_AdjustableDumbbell"]}}
+{"text": "ada pull up bar di pintu", "expect": null, "slots": {"equipment_add": ["Equip_DoorframePullUpBar"]}}
+{"text": "kettlebell 8 kg", "expect": null, "slots": {"equipment_add": ["Equip_Kettlebell"]}}
+{"text": "ya", "expect": "fasting", "slots": {"fasting": true}}
+{"text": "iya lagi puasa", "expect": null, "slots": {"fasting": true, "fluid_allowed": false}}
+{"text": "tidak", "expect": "fasting", "slots": {"fasting": false}}
+{"text": "nggak puasa", "expect": null, "slots": {"fasting": false}}
+{"text": "puasa ramadan", "expect": null, "slots": {"fasting": true}}
+{"text": "puasa intermittent 16:8, boleh minum", "expect": null, "slots": {"fasting": true, "fluid_allowed": true}}
+{"text": "jam 3 sore", "expect": null, "slots": {"train_time": "15:00"}}
+{"text": "jam 10 pagi", "expect": null, "slots": {"train_time": "10:00"}}
+{"text": "jam 1 siang", "expect": null, "slots": {"train_time": "13:00"}}
+{"text": "pukul 16.30", "expect": null, "slots": {"train_time": "16:30"}}
+{"text": "jam 8 malam", "expect": null, "slots": {"train_time": "20:00"}}
+{"text": "menjelang buka", "expect": null, "slots": {"fasting": true, "hours_until_rehydration": 1.0}}
+{"text": "sambil ngabuburit", "expect": null, "slots": {"fasting": true, "hours_until_rehydration": 1.0}}
+{"text": "2 jam sebelum berbuka", "expect": null, "slots": {"fasting": true, "hours_until_rehydration": 2.0}}
+{"text": "setelah tarawih", "expect": null, "slots": {"fasting": false, "ramadan_evening": true, "train_time": "20:30"}}
+{"text": "habis buka puasa", "expect": null, "slots": {"fasting": false, "ramadan_evening": true}}
+{"text": "magrib di sini jam 17.55", "expect": null, "slots": {"magrib": "17:55"}}
+{"text": "buka puasa pukul 18:05", "expect": null, "slots": {"magrib": "18:05"}}
+{"text": "saya pemula", "expect": null, "slots": {"level": "Difficulty_Beginner"}}
+{"text": "baru mulai latihan", "expect": null, "slots": {"level": "Difficulty_Beginner"}}
+{"text": "sudah rutin setahun", "expect": null, "slots": {"level": "Difficulty_Intermediate"}}
+{"text": "sudah mahir", "expect": null, "slots": {"level": "Difficulty_Advanced"}}
+{"text": "mau membesarkan otot", "expect": null, "slots": {"goals": ["Goal_MuscleHypertrophy"]}}
+{"text": "ingin kekuatan maksimal", "expect": null, "slots": {"goals": ["Goal_MaximalStrength"]}}
+{"text": "cuma mau menjaga kekuatan selama puasa", "expect": null, "slots": {"goals": ["Goal_StrengthMaintenance"], "fasting": true}}
+{"text": "daya tahan otot", "expect": null, "slots": {"goals": ["Goal_MuscularEndurance"]}}
+{"text": "lutut saya sering sakit", "expect": null, "slots": {"injuries_add": ["Injury_KneePatellofemoralPain"]}}
+{"text": "nyeri punggung bawah", "expect": null, "slots": {"injuries_add": ["Injury_LowerBackLumbarStrain"]}}
+{"text": "pinggang saya pernah cedera", "expect": null, "slots": {"injuries_add": ["Injury_LowerBackLumbarStrain"]}}
+{"text": "bahu kiri agak nyeri", "expect": null, "slots": {"injuries_add": ["Injury_ShoulderImpingement"]}}
+{"text": "tidak ada cedera", "expect": null, "slots": {"injuries": []}}
+{"text": "aman", "expect": "injuries", "slots": {"injuries": []}}
+{"text": "lutut sudah sembuh", "expect": null, "slots": {"injuries_remove": ["Injury_KneePatellofemoralPain"]}}
+{"text": "bukan lutut, tapi pergelangan tangan", "expect": null, "slots": {"injuries_add": ["Injury_WristTendonitis"], "injuries_remove": ["Injury_KneePatellofemoralPain"]}}
+{"text": "maksimal 30 menit", "expect": null, "slots": {"duration_min": 30}}
+{"text": "kos 3x3, punya band, puasa, latihan jam 3 sore, pemula, tidak ada cedera", "expect": null, "slots": {"place": "kos", "room_area_m2": 9.0, "equipment_add": ["Equip_ResistanceBand"], "fasting": true, "train_time": "15:00", "level": "Difficulty_Beginner", "injuries": []}}
+{"text": "kenapa push up tidak muncul?", "intent": "why_not", "exercise": "Ex_StandardPushUp"}
+{"text": "kok deadlift nggak ada", "intent": "why_not", "exercise": "Ex_ConventionalBarbellDeadlift"}
+{"text": "mengapa plank tidak direkomendasikan", "intent": "why_not", "exercise": "Ex_ForearmPlank"}
+{"text": "apa pengganti barbell squat?", "intent": "substitute", "exercise": "Ex_BarbellBackSquat"}
+{"text": "ganti bench press dengan apa", "intent": "substitute", "exercise": "Ex_BarbellBenchPress"}
+{"text": "alternatif pull up di kos", "intent": "substitute", "exercise": "Ex_DoorframePullUp"}
+{"text": "latihan apa yang harus dihindari?", "intent": "avoid", "exercise": null}
+{"text": "gerakan mana yang berbahaya buat saya", "intent": "avoid", "exercise": null}
+{"text": "rekomendasikan latihan dong", "intent": "recommend", "exercise": null}
+{"text": "buatkan program latihan", "intent": "recommend", "exercise": null}
+{"text": "reset", "intent": "reset", "exercise": null}
+{"text": "mulai dari awal", "intent": "reset", "exercise": null}
+{"text": "bantuan", "intent": "help", "exercise": null}
+{"text": "halo", "intent": "greeting", "exercise": null}

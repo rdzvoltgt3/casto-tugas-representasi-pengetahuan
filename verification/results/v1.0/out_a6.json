@@ -1,0 +1,278 @@
+{
+ "space/room/floor area": {
+  "PACO": [],
+  "exmo": [
+   "BFO_0000006 [spatial region]",
+   "BFO_0000009 [two-dimensional spatial region]",
+   "BFO_0000018 [zero-dimensional spatial region]",
+   "BFO_0000026 [one-dimensional spatial region]",
+   "BFO_0000028 [three-dimensional spatial region]",
+   "BFO_0000038 [one-dimensional temporal region]",
+   "BFO_0000142 [one-dimensional continuant fiat boundary]",
+   "BFO_0000146 [two-dimensional continuant fiat boundary]",
+   "BFO_0000147 [zero-dimensional continuant fiat boundar]",
+   "BFO_0000148 [zero-dimensional temporal region]",
+   "RO_0002163 [spatially disjoint from]",
+   "RO_0002379 [spatially coextensive with]",
+   "RO_0002171 [mutually spatially disjoint with]"
+  ],
+  "OPE": []
+ },
+ "ceiling/height clearance": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "noise/impact/neighbour": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "home/indoor environment": {
+  "PACO": [
+   "Boogieboarding",
+   "Indoor",
+   "Shuffleboarding",
+   "Skateboarding"
+  ],
+  "exmo": [
+   "EXMO_0000091 [home exercise]"
+  ],
+  "OPE": []
+ },
+ "fasting/Ramadan": {
+  "PACO": [
+   "Fast"
+  ],
+  "exmo": [
+   "EXMO_0000303 [fasting plasma glucose]",
+   "NCIT_C80400 [FBS]"
+  ],
+  "OPE": []
+ },
+ "hydration/dehydration": {
+  "PACO": [
+   "Tennis_for_2_hours_everyday_until_panting_and_sweating_a_lot",
+   "make_you_sweat_a_lot"
+  ],
+  "exmo": [],
+  "OPE": []
+ },
+ "RPE / perceived exertion": {
+  "PACO": [],
+  "exmo": [
+   "NCIT_C122028 [RPE]"
+  ],
+  "OPE": []
+ },
+ "intensity": {
+  "PACO": [
+   "High_intensity_interval_training",
+   "Intensity",
+   "hasIntensity",
+   "isIntensityOf",
+   "Orange_theory_1_hour_class_once_per_week_with_vigorous_intensity",
+   "high_intensity_interval_training_for_1_hour_twice_per_week",
+   "moderate_intensity_cycling_for_45_minutes_2_times_per_week",
+   "running_for_30_minutes_twice_a_week_with_moderate_intensity",
+   "swimming_for_30_minutes_3_times_per_week_with_moderate_intensity"
+  ],
+  "exmo": [
+   "EXMO_0000183 [moderate walk]",
+   "EXMO_0000331 [moderate-intensity physical activity]",
+   "EXMO_0000332 [vigorous-intensity physical\u00a0activity]",
+   "EXMO_0000346 [high-intensity functional training]",
+   "EXMO_0000395 [light-intensity physical\u00a0activity]",
+   "NCIT_C172473 [EXCINTSY]",
+   "NCIT_C185297 [HIIT]"
+  ],
+  "OPE": []
+ },
+ "contraindication": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "injury": {
+  "PACO": [],
+  "exmo": [
+   "EXMO_0000361 [rotator cuff injury]",
+   "EXMO_0000363 [injury of cruciate ligament of knee]",
+   "NCIT_C110943 [Muscle/Tendon Damage]",
+   "NCIT_C34405 [Sports Injury]",
+   "NCIT_C50750 [Spinal Cord Injury]",
+   "OGMS_0000102 [injury]"
+  ],
+  "OPE": [
+   "Ankle_Injury",
+   "Back_Injury",
+   "Bone_Injury",
+   "Bursa_Injury",
+   "Cartilage_Injury",
+   "Connective_and_Soft_Tissue_Injury",
+   "Elbow_Injury",
+   "Finger_Injury",
+   "Foot_Injury",
+   "Hand_Injury",
+   "Injury",
+   "Knee_Injury",
+   "Leg_Injury",
+   "Ligament_Injury",
+   "Limb_Injury",
+   "Lower_Back_Injury",
+   "Lower_Leg_Injury",
+   "Spinal_Cord_Injury",
+   "Spinal_Injury"
+  ]
+ },
+ "joint stress": {
+  "PACO": [],
+  "exmo": [
+   "EXMO_0000119 [joint mobility exercise]",
+   "EXMO_0000121 [hip joint exercise]",
+   "EXMO_0000364 [acute ankle sprain]",
+   "NCIT_C63507 [Joint Mobility]",
+   "RO_0002163 [spatially disjoint from]",
+   "RO_0002171 [mutually spatially disjoint with]",
+   "RO_0004036 [nominally disjoint with]"
+  ],
+  "OPE": [
+   "Acromioclavicular_Joint",
+   "Ankle_Joint",
+   "Atlanto-axial_Joint",
+   "Atlanto-occipital_Joint",
+   "Carpal_Joint",
+   "Carpometacarpal_Joint",
+   "Costochondral_Joint",
+   "Costovertebral_Joint",
+   "Cricoarytenoid_Joint",
+   "Cricothyroid_Joint",
+   "Elbow_Joint",
+   "Facet_Joint",
+   "Hip_Joint",
+   "Interphalangeal_Joint_of_the_Foot",
+   "Interphalangeal_Joint_of_the_Hand",
+   "Jaw_Joint",
+   "Joint",
+   "Joint_By_Site",
+   "Joint_of_the_Pelvic_Girdle",
+   "Joint_of_the_Rib [Rib Joint]",
+   "Knee_Joint",
+   "Metacarpophalangeal_Joint",
+   "Metatarsophalangeal_Joint",
+   "Sacrococcygeal_Joint",
+   "Sacroiliac_Joint",
+   "Shoulder_Joint",
+   "Sternoclavicular_Joint",
+   "Sternocostal_Joint",
+   "Subtalar_Joint",
+   "Tarsal_Joint",
+   "Toe_Joint",
+   "Vertebral_Joint",
+   "Wrist_Joint"
+  ]
+ },
+ "substitute/alternative exercise": {
+  "PACO": [],
+  "exmo": [
+   "RO_0018037 [is substitutent group from]",
+   "IAO_0000118 [alternative label]",
+   "OBI_9991118 [IEDB alternative term]",
+   "hasAlternativeId [has_alternative_id]"
+  ],
+  "OPE": []
+ },
+ "compound/multi-joint": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "isolation/single-joint": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "isometric": {
+  "PACO": [],
+  "exmo": [
+   "EXMO_0000153 [isometric strength]",
+   "NCIT_C21057 [Isometric Exercise]"
+  ],
+  "OPE": [
+   "Isometric_Exercise [IsometricExercise]"
+  ]
+ },
+ "movement pattern (push/pull/hinge/squat)": {
+  "PACO": [],
+  "exmo": [
+   "EXMO_0000116 [push-up test]",
+   "EXMO_0000231 [pull-up bar]",
+   "NCIT_C192423 [Squatting]"
+  ],
+  "OPE": []
+ },
+ "agonist/synergist/antagonist": {
+  "PACO": [],
+  "exmo": [
+   "RO_0002568 [has muscle antagonist]",
+   "RO_0018027 [is agonist of]",
+   "RO_0018028 [is inverse agonist of]",
+   "RO_0018029 [is antagonist of]"
+  ],
+  "OPE": []
+ },
+ "set/repetition prescription": {
+  "PACO": [
+   "By_repetition"
+  ],
+  "exmo": [
+   "RO_0015004 [has marker gene combination]",
+   "RO_0002617 [is representative IRI for equivalence se]"
+  ],
+  "OPE": []
+ },
+ "rest interval": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ },
+ "difficulty/experience level": {
+  "PACO": [],
+  "exmo": [
+   "RO_0002505 [has intermediate]"
+  ],
+  "OPE": [
+   "hasLearningDifficulty"
+  ]
+ },
+ "equipment": {
+  "PACO": [
+   "Elastic_band",
+   "Exercise_equipment"
+  ],
+  "exmo": [
+   "EXMO_0000013 [exercise device]",
+   "EXMO_0000221 [barbell]",
+   "EXMO_0000225 [dumbbell]",
+   "EXMO_0000228 [kettlebell]",
+   "EXMO_0000232 [resistance cable]"
+  ],
+  "OPE": [
+   "ConsumerEquipment",
+   "Equipment",
+   "MonitorEquipment",
+   "PersonalGearEquipment",
+   "RegulatedEquipment",
+   "StationaryMachineEquipment",
+   "WearablePersonalGearEquipment",
+   "WieldedPersonalGearEquipment",
+   "utilizesEquipment",
+   "requiresEquipment"
+  ]
+ },
+ "time of day/temporal window": {
+  "PACO": [],
+  "exmo": [],
+  "OPE": []
+ }
+}

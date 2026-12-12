@@ -1,0 +1,787 @@
+{
+  "timestamp": "2026-12-12 09:59:41",
+  "overall_pass": true,
+  "cq_results": [
+    {
+      "cq_id": "CQ01",
+      "group": "CQG1",
+      "is_gap_cq": false,
+      "description": "Latihan yang menargetkan otot primer Pectoralis Major beserta sinergis & pola gerak",
+      "sparql_file": "src/ontology/evaluation/sparql/cq01.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 6,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Barbell Bench Press",
+          "patternLabel": "Horizontal Push",
+          "synergists": "Anterior Deltoid, Triceps Brachii"
+        },
+        {
+          "exerciseLabel": "Dumbbell Floor Press",
+          "patternLabel": "Horizontal Push",
+          "synergists": "Anterior Deltoid, Triceps Brachii"
+        },
+        {
+          "exerciseLabel": "High-Intensity Burpee",
+          "patternLabel": "Explosive Plyometric",
+          "synergists": "Anterior Deltoid, Rectus Abdominis"
+        },
+        {
+          "exerciseLabel": "Incline Push-Up (Elevated Surface)",
+          "patternLabel": "Horizontal Push",
+          "synergists": "Anterior Deltoid, Triceps Brachii"
+        },
+        {
+          "exerciseLabel": "Resistance Band Chest Press",
+          "patternLabel": "Horizontal Push",
+          "synergists": "Anterior Deltoid, Triceps Brachii"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ02",
+      "group": "CQG1",
+      "is_gap_cq": false,
+      "description": "Klasifikasi otomatis Compound vs Isolation & Isometric melalui OWL 2 DL Defined Classes",
+      "sparql_file": "src/ontology/evaluation/sparql/cq02.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 33,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "category": "Compound (Multi-Joint)",
+          "exerciseLabel": "45-Degree Leg Press"
+        },
+        {
+          "category": "Compound (Multi-Joint)",
+          "exerciseLabel": "Barbell Back Squat"
+        },
+        {
+          "category": "Compound (Multi-Joint)",
+          "exerciseLabel": "Barbell Bench Press"
+        },
+        {
+          "category": "Compound (Multi-Joint)",
+          "exerciseLabel": "Barbell Bent-Over Row"
+        },
+        {
+          "category": "Compound (Multi-Joint)",
+          "exerciseLabel": "Bodyweight Glute Bridge"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ03",
+      "group": "CQG1",
+      "is_gap_cq": false,
+      "description": "Inferensi regio tubuh (Property Chain targetsPrimaryMuscle o isPartOfBodyRegion) & peralatan",
+      "sparql_file": "src/ontology/evaluation/sparql/cq03.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 31,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "regionLabel": "Core / Trunk Region",
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "equipLabel": "No External Equipment (Bodyweight Only)"
+        },
+        {
+          "regionLabel": "Core / Trunk Region",
+          "exerciseLabel": "Forearm Plank",
+          "equipLabel": "No External Equipment (Bodyweight Only)"
+        },
+        {
+          "regionLabel": "Lower Body Region",
+          "exerciseLabel": "45-Degree Leg Press",
+          "equipLabel": "Leg Press Machine"
+        },
+        {
+          "regionLabel": "Lower Body Region",
+          "exerciseLabel": "Barbell Back Squat",
+          "equipLabel": "Barbell & Squat Rack"
+        },
+        {
+          "regionLabel": "Lower Body Region",
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "equipLabel": "No External Equipment (Bodyweight Only)"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ04",
+      "group": "CQG1",
+      "is_gap_cq": false,
+      "description": "Struktur program latihan dan peresepan FITT-VP (sets, reps, RPE, rest, tempo)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq04.rq",
+      "core_unreasoned_rows": 7,
+      "inferred_rows": 7,
+      "requires_reasoning": false,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "programLabel": "Constrained-Space Ramadan Maintenance Program",
+          "freq": "3",
+          "sessionLabel": "Boarding Room Ramadan Midday Maintenance Session",
+          "durationMin": "30",
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "sets": "2",
+          "repsMin": "12",
+          "repsMax": "15",
+          "rpe": "5.5",
+          "restSec": "120",
+          "tempo": "3-1-1-1"
+        },
+        {
+          "programLabel": "Constrained-Space Ramadan Maintenance Program",
+          "freq": "3",
+          "sessionLabel": "Boarding Room Ramadan Midday Maintenance Session",
+          "durationMin": "30",
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "sets": "2",
+          "repsMin": "1",
+          "repsMax": "1",
+          "rpe": "5.5",
+          "restSec": "90",
+          "tempo": "isometric-30s"
+        },
+        {
+          "programLabel": "Constrained-Space Ramadan Maintenance Program",
+          "freq": "3",
+          "sessionLabel": "Boarding Room Ramadan Midday Maintenance Session",
+          "durationMin": "30",
+          "exerciseLabel": "Dumbbell Floor Press",
+          "sets": "2",
+          "repsMin": "8",
+          "repsMax": "10",
+          "rpe": "6.5",
+          "restSec": "120",
+          "tempo": "3-1-1-0"
+        },
+        {
+          "programLabel": "Constrained-Space Ramadan Maintenance Program",
+          "freq": "3",
+          "sessionLabel": "Boarding Room Ramadan Midday Maintenance Session",
+          "durationMin": "30",
+          "exerciseLabel": "Resistance Band Seated Row",
+          "sets": "2",
+          "repsMin": "10",
+          "repsMax": "12",
+          "rpe": "6.0",
+          "restSec": "120",
+          "tempo": "3-1-1-1"
+        },
+        {
+          "programLabel": "General Full-Body Strength Program (Normal Fed)",
+          "freq": "3",
+          "sessionLabel": "Normal Gym Session — Day A (Compound Focus)",
+          "durationMin": "60",
+          "exerciseLabel": "Barbell Back Squat",
+          "sets": "4",
+          "repsMin": "6",
+          "repsMax": "8",
+          "rpe": "8.0",
+          "restSec": "150",
+          "tempo": "2-0-1-0"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ05",
+      "group": "CQG2",
+      "is_gap_cq": false,
+      "description": "Kesesuaian latihan terhadap tingkat kemahiran praktisi (SWRL R12: Beginner vs Intermediate)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq05.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 4,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "practitionerLabel": "Andi (Student in 3x3m Boarding Room, Ramadan Midday, Lumbar Strain)",
+          "expLabel": "Beginner",
+          "appropriateExerciseCount": "18"
+        },
+        {
+          "practitionerLabel": "Budi (Intermediate Gym Practitioner, Normal State)",
+          "expLabel": "Intermediate",
+          "appropriateExerciseCount": "29"
+        },
+        {
+          "practitionerLabel": "Fajar (Intermediate Student, Bodyweight Kos, Ramadan Pre-Iftar)",
+          "expLabel": "Intermediate",
+          "appropriateExerciseCount": "29"
+        },
+        {
+          "practitionerLabel": "Rina (Beginner Gym Practitioner with Knee Pain)",
+          "expLabel": "Beginner",
+          "appropriateExerciseCount": "18"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ06",
+      "group": "CQG2",
+      "is_gap_cq": true,
+      "description": "[GAP v1.1] Inferensi otomatis kontraindikasi latihan akibat cedera sendi praktisi (Property Chain + SWRL R13)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq06.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 13,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "practitionerLabel": "Andi (Student in 3x3m Boarding Room, Ramadan Midday, Lumbar Strain)",
+          "injuryLabel": "Lumbar Lower Back Strain",
+          "jointLabel": "Lumbar Spine",
+          "exerciseLabel": "Barbell Back Squat"
+        },
+        {
+          "practitionerLabel": "Andi (Student in 3x3m Boarding Room, Ramadan Midday, Lumbar Strain)",
+          "injuryLabel": "Lumbar Lower Back Strain",
+          "jointLabel": "Lumbar Spine",
+          "exerciseLabel": "Barbell Bent-Over Row"
+        },
+        {
+          "practitionerLabel": "Andi (Student in 3x3m Boarding Room, Ramadan Midday, Lumbar Strain)",
+          "injuryLabel": "Lumbar Lower Back Strain",
+          "jointLabel": "Lumbar Spine",
+          "exerciseLabel": "Conventional Barbell Deadlift"
+        },
+        {
+          "practitionerLabel": "Andi (Student in 3x3m Boarding Room, Ramadan Midday, Lumbar Strain)",
+          "injuryLabel": "Lumbar Lower Back Strain",
+          "jointLabel": "Lumbar Spine",
+          "exerciseLabel": "Standing Barbell Overhead Press"
+        },
+        {
+          "practitionerLabel": "Rina (Beginner Gym Practitioner with Knee Pain)",
+          "injuryLabel": "Patellofemoral Knee Pain",
+          "jointLabel": "Knee Joint (Tibiofemoral/Patellofemoral)",
+          "exerciseLabel": "45-Degree Leg Press"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ07",
+      "group": "CQG2",
+      "is_gap_cq": true,
+      "description": "[GAP v1.1] Kandidat latihan aman di gym normal bagi praktisi dengan cedera lutut (Rina)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq07.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 14,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Resistance Band Biceps Curl",
+          "patternLabel": "Arm Isolation",
+          "equipLabel": "Resistance Band",
+          "rpe": "5.5"
+        },
+        {
+          "exerciseLabel": "Standing Dumbbell Hammer Curl",
+          "patternLabel": "Arm Isolation",
+          "equipLabel": "Adjustable Dumbbell",
+          "rpe": "5.5"
+        },
+        {
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "rpe": "5.0"
+        },
+        {
+          "exerciseLabel": "Forearm Plank",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "rpe": "6.0"
+        },
+        {
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "patternLabel": "Hip Hinge",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "rpe": "5.5"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ08",
+      "group": "CQG3",
+      "is_gap_cq": true,
+      "description": "[GAP] Klasifikasi otomatis CompactSpaceExercise (<= 2.5 m2, plafon <= 2.2 m, low noise & impact)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq08.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 19,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Isometric Wall Sit",
+          "floorArea": "1.2",
+          "ceilingM": "2.0",
+          "noiseLabel": "Low Level",
+          "impactLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Resistance Band Biceps Curl",
+          "floorArea": "1.2",
+          "ceilingM": "2.0",
+          "noiseLabel": "Low Level",
+          "impactLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Standing Dumbbell Hammer Curl",
+          "floorArea": "1.2",
+          "ceilingM": "2.1",
+          "noiseLabel": "Low Level",
+          "impactLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Tempo Bodyweight Squat",
+          "floorArea": "1.5",
+          "ceilingM": "2.1",
+          "noiseLabel": "Low Level",
+          "impactLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Half-Kneeling Band Overhead Press",
+          "floorArea": "1.6",
+          "ceilingM": "2.0",
+          "noiseLabel": "Low Level",
+          "impactLabel": "Low Level"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ09",
+      "group": "CQG3",
+      "is_gap_cq": true,
+      "description": "[GAP] Kompatibilitas spasial, akustik, & ketersediaan alat pada dua varian kamar kos",
+      "sparql_file": "src/ontology/evaluation/sparql/cq09.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 28,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "envLabel": "Constrained Boarding Room (3x3m, Minimal Portable Gear)",
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8"
+        },
+        {
+          "envLabel": "Constrained Boarding Room (3x3m, Minimal Portable Gear)",
+          "exerciseLabel": "Bulgarian Split Squat",
+          "equipLabel": "Sturdy Chair or Elevated Surface",
+          "floorArea": "2.2"
+        },
+        {
+          "envLabel": "Constrained Boarding Room (3x3m, Minimal Portable Gear)",
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8"
+        },
+        {
+          "envLabel": "Constrained Boarding Room (3x3m, Minimal Portable Gear)",
+          "exerciseLabel": "Dumbbell Floor Press",
+          "equipLabel": "Adjustable Dumbbell",
+          "floorArea": "2.0"
+        },
+        {
+          "envLabel": "Constrained Boarding Room (3x3m, Minimal Portable Gear)",
+          "exerciseLabel": "Dumbbell Goblet Squat",
+          "equipLabel": "Adjustable Dumbbell",
+          "floorArea": "1.8"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ10",
+      "group": "CQG3",
+      "is_gap_cq": true,
+      "description": "[GAP] Substitusi kontekstual otomatis dari latihan gym tak kompatibel ke pengganti kamar kos (SWRL R11)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq10.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 16,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "incompatibleLabel": "45-Degree Leg Press",
+          "patternLabel": "Squat / Knee-Dominant",
+          "substituteLabel": "Dumbbell Goblet Squat",
+          "subEquipLabel": "Adjustable Dumbbell"
+        },
+        {
+          "incompatibleLabel": "45-Degree Leg Press",
+          "patternLabel": "Squat / Knee-Dominant",
+          "substituteLabel": "Isometric Wall Sit",
+          "subEquipLabel": "No External Equipment (Bodyweight Only)"
+        },
+        {
+          "incompatibleLabel": "45-Degree Leg Press",
+          "patternLabel": "Squat / Knee-Dominant",
+          "substituteLabel": "Tempo Bodyweight Squat",
+          "subEquipLabel": "No External Equipment (Bodyweight Only)"
+        },
+        {
+          "incompatibleLabel": "Barbell Back Squat",
+          "patternLabel": "Squat / Knee-Dominant",
+          "substituteLabel": "Dumbbell Goblet Squat",
+          "subEquipLabel": "Adjustable Dumbbell"
+        },
+        {
+          "incompatibleLabel": "Barbell Back Squat",
+          "patternLabel": "Squat / Knee-Dominant",
+          "substituteLabel": "Isometric Wall Sit",
+          "subEquipLabel": "No External Equipment (Bodyweight Only)"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ11",
+      "group": "CQG3",
+      "is_gap_cq": true,
+      "description": "[GAP] Deteksi otomatis latihan tidak kompatibel secara spasial dengan kamar kos (SWRL R6a/R6b)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq11.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 10,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Barbell Back Squat",
+          "floorArea": "6.5",
+          "impactLabel": "Moderate Level",
+          "noiseLabel": "Moderate Level"
+        },
+        {
+          "exerciseLabel": "Conventional Barbell Deadlift",
+          "floorArea": "6.0",
+          "impactLabel": "High Level",
+          "noiseLabel": "High Level"
+        },
+        {
+          "exerciseLabel": "Barbell Bench Press",
+          "floorArea": "5.5",
+          "impactLabel": "Low Level",
+          "noiseLabel": "Moderate Level"
+        },
+        {
+          "exerciseLabel": "45-Degree Leg Press",
+          "floorArea": "5.0",
+          "impactLabel": "Low Level",
+          "noiseLabel": "Moderate Level"
+        },
+        {
+          "exerciseLabel": "Barbell Bent-Over Row",
+          "floorArea": "5.0",
+          "impactLabel": "Low Level",
+          "noiseLabel": "Moderate Level"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ12",
+      "group": "CQG4",
+      "is_gap_cq": true,
+      "description": "[GAP] Latihan ramah puasa kering siang hari Ramadan (FastingFriendlyExercise + SWRL R7, RPE <= 6.5)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq12.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 17,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "rpe": "5.0",
+          "metabLabel": "Low Level",
+          "hydLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "rpe": "5.5",
+          "metabLabel": "Low Level",
+          "hydLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Incline Push-Up (Elevated Surface)",
+          "rpe": "5.5",
+          "metabLabel": "Low Level",
+          "hydLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Resistance Band Biceps Curl",
+          "rpe": "5.5",
+          "metabLabel": "Low Level",
+          "hydLabel": "Low Level"
+        },
+        {
+          "exerciseLabel": "Standing Dumbbell Hammer Curl",
+          "rpe": "5.5",
+          "metabLabel": "Low Level",
+          "hydLabel": "Low Level"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ13",
+      "group": "CQG4",
+      "is_gap_cq": true,
+      "description": "[GAP] Kontraindikasi fisiologis pada puasa kering siang Ramadan akibat risiko dehidrasi (SWRL R8)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq13.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 13,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "High-Intensity Burpee",
+          "rpe": "9.0",
+          "hydLabel": "High Level",
+          "metabLabel": "High Level"
+        },
+        {
+          "exerciseLabel": "Barbell Back Squat",
+          "rpe": "8.5",
+          "hydLabel": "High Level",
+          "metabLabel": "High Level"
+        },
+        {
+          "exerciseLabel": "Bodyweight Jump Squat",
+          "rpe": "8.5",
+          "hydLabel": "High Level",
+          "metabLabel": "High Level"
+        },
+        {
+          "exerciseLabel": "Conventional Barbell Deadlift",
+          "rpe": "8.5",
+          "hydLabel": "High Level",
+          "metabLabel": "High Level"
+        },
+        {
+          "exerciseLabel": "Plyometric Box Jump",
+          "rpe": "8.5",
+          "hydLabel": "High Level",
+          "metabLabel": "High Level"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ14",
+      "group": "CQG4",
+      "is_gap_cq": true,
+      "description": "[GAP] Inferensi strategi adaptasi FITT-VP otomatis (tengah hari >3j vs pra-berbuka <=1.5j)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq14.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 10,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "hoursUntilRehyd": "5.0",
+          "adaptLabel": "Avoid High-Glycolytic / High-Sweat Work (>1.5h Before Rehydration)"
+        },
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "hoursUntilRehyd": "5.0",
+          "adaptLabel": "Cap Subjective Intensity at RPE <= 7.0 (3-4 RIR)"
+        },
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "hoursUntilRehyd": "5.0",
+          "adaptLabel": "Enforce Controlled Eccentric Tempo (3-1-1) & Zero-Drop Acoustic Control"
+        },
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "hoursUntilRehyd": "5.0",
+          "adaptLabel": "Extend Inter-Set Rest to 120-180s"
+        },
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "hoursUntilRehyd": "5.0",
+          "adaptLabel": "Reduce Total Set Volume by 25-35%"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ15",
+      "group": "CQG4",
+      "is_gap_cq": true,
+      "description": "[GAP] Perbandingan jumlah latihan layak di kamar kos saat siang Ramadan vs malam pasca-berbuka",
+      "sparql_file": "src/ontology/evaluation/sparql/cq15.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 2,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Midday Dry Fasting",
+          "maxRPE": "6.5",
+          "suitableCount": "17"
+        },
+        {
+          "contextLabel": "Boarding Room (Minimal Gear) — Ramadan Post-Iftar",
+          "maxRPE": "8.5",
+          "suitableCount": "19"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ16",
+      "group": "CQG5",
+      "is_gap_cq": true,
+      "description": "[GAP] Irisan kendala ganda (MultiConstraintSafeExercise & layak di kamar kos + siang Ramadan)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq16.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 17,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Resistance Band Biceps Curl",
+          "patternLabel": "Arm Isolation",
+          "equipLabel": "Resistance Band",
+          "floorArea": "1.2",
+          "rpe": "5.5"
+        },
+        {
+          "exerciseLabel": "Standing Dumbbell Hammer Curl",
+          "patternLabel": "Arm Isolation",
+          "equipLabel": "Adjustable Dumbbell",
+          "floorArea": "1.2",
+          "rpe": "5.5"
+        },
+        {
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "5.0"
+        },
+        {
+          "exerciseLabel": "Forearm Plank",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "6.0"
+        },
+        {
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "patternLabel": "Hip Hinge",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "5.5"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ17",
+      "group": "CQG5",
+      "is_gap_cq": true,
+      "description": "[GAP] Kueri rekomendasi siap-pakai Tahap 2 bagi Andi (kamar kos + siang Ramadan + nyeri punggung bawah)",
+      "sparql_file": "src/ontology/evaluation/sparql/cq17.rq",
+      "core_unreasoned_rows": 0,
+      "inferred_rows": 16,
+      "requires_reasoning": true,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "exerciseLabel": "Dead Bug Isometric Hold",
+          "regionLabel": "Core / Trunk Region",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "5.0"
+        },
+        {
+          "exerciseLabel": "Forearm Plank",
+          "regionLabel": "Core / Trunk Region",
+          "patternLabel": "Core Stability",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "6.0"
+        },
+        {
+          "exerciseLabel": "Bodyweight Glute Bridge",
+          "regionLabel": "Lower Body Region",
+          "patternLabel": "Hip Hinge",
+          "equipLabel": "No External Equipment (Bodyweight Only)",
+          "floorArea": "1.8",
+          "rpe": "5.5"
+        },
+        {
+          "exerciseLabel": "Resistance Band Romanian Deadlift",
+          "regionLabel": "Lower Body Region",
+          "patternLabel": "Hip Hinge",
+          "equipLabel": "Resistance Band",
+          "floorArea": "1.6",
+          "rpe": "6.5"
+        },
+        {
+          "exerciseLabel": "Dumbbell Goblet Squat",
+          "regionLabel": "Lower Body Region",
+          "patternLabel": "Squat / Knee-Dominant",
+          "equipLabel": "Adjustable Dumbbell",
+          "floorArea": "1.8",
+          "rpe": "6.5"
+        }
+      ]
+    },
+    {
+      "cq_id": "CQ18",
+      "group": "CQG5",
+      "is_gap_cq": false,
+      "description": "Penyelarasan semantik SKOS (exactMatch/closeMatch) ke LiFT, OPE, PACO, EXMO, NCIt, UBERON, GO",
+      "sparql_file": "src/ontology/evaluation/sparql/cq18.rq",
+      "core_unreasoned_rows": 70,
+      "inferred_rows": 70,
+      "requires_reasoning": false,
+      "status": "PASS",
+      "sample_rows": [
+        {
+          "entityLabel": "Anterior Deltoid",
+          "matchType": "skos:broadMatch",
+          "externalIRI": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32446"
+        },
+        {
+          "entityLabel": "Lateral Deltoid",
+          "matchType": "skos:broadMatch",
+          "externalIRI": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32446"
+        },
+        {
+          "entityLabel": "Posterior Deltoid",
+          "matchType": "skos:broadMatch",
+          "externalIRI": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32446"
+        },
+        {
+          "entityLabel": "Shoulder Impingement Syndrome",
+          "matchType": "skos:broadMatch",
+          "externalIRI": "http://purl.obolibrary.org/obo/EXMO_0000361"
+        },
+        {
+          "entityLabel": "Adjustable Dumbbell",
+          "matchType": "skos:closeMatch",
+          "externalIRI": "http://purl.obolibrary.org/obo/EXMO_0000225"
+        }
+      ]
+    }
+  ],
+  "shacl_validation": {
+    "shapes_file": "src/ontology/evaluation/shapes/stco_shapes.shacl.ttl",
+    "target_graph": "src/ontology/artifacts/stco-inferred.ttl",
+    "conforms": true,
+    "status": "PASS",
+    "report_text": "Validation Report\nConforms: True",
+    "negative_shacl_test": {
+      "description": "Menyisipkan Ex_Malformed_Test tanpa atribut wajib dan defaultRPE=15.0 (di luar skala 1-10).",
+      "caught_violations": true,
+      "status": "PASS"
+    }
+  }
+}

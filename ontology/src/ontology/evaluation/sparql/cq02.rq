@@ -1,0 +1,17 @@
+# CQ02 [CQG1 — Normal]: Klasifikasi otomatis latihan kekuatan berdasarkan kompleksitas sendi
+# (Compound vs Isolation) dan tipe kontraksi otot (Isotonic vs Isometric) melalui OWL 2 DL Defined Classes.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?category ?exerciseLabel
+WHERE {
+  VALUES (?cls ?category) {
+    (stco:CompoundStrengthExercise  "Compound (Multi-Joint)")
+    (stco:IsolationStrengthExercise "Isolation (Single-Joint)")
+    (stco:IsometricStrengthExercise "Isometric Contraction")
+  }
+  ?ex a ?cls ;
+      rdfs:label ?exerciseLabel .
+  FILTER(LANG(?exerciseLabel) = "en")
+}
+ORDER BY ?category ?exerciseLabel

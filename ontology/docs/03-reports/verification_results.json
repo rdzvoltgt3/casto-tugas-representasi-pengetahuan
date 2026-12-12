@@ -1,0 +1,462 @@
+{
+  "timestamp": "2026-12-12 09:34:16",
+  "overall_pass": true,
+  "hermit_core": {
+    "reasoner": "HermiT (OWL 2 DL)",
+    "target_artifact": "src/ontology/artifacts/stco.owl",
+    "consistent": true,
+    "unsatisfiable_classes": [],
+    "elapsed_sec": 2.3,
+    "error": null,
+    "defined_class_realizations": {
+      "StrengthExercise": {
+        "count": 30,
+        "instances": [
+          "Ex_BarbellBackSquat",
+          "Ex_BarbellBenchPress",
+          "Ex_BarbellBentOverRow",
+          "Ex_BodyweightSquat",
+          "Ex_BulgarianSplitSquat",
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_DeadBugCoreHold",
+          "Ex_DoorframePullUp",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_HighIntensityBurpee",
+          "Ex_InclinePushUp",
+          "Ex_IsometricWallSit",
+          "Ex_JumpSquat",
+          "Ex_LatPulldownMachine",
+          "Ex_LegPressMachine",
+          "Ex_PikePushUp",
+          "Ex_PlyometricBoxJump",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp",
+          "Ex_StandingBarbellOverheadPress"
+        ]
+      },
+      "BodyweightStrengthExercise": {
+        "count": 10,
+        "instances": [
+          "Ex_BodyweightSquat",
+          "Ex_DeadBugCoreHold",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HighIntensityBurpee",
+          "Ex_IsometricWallSit",
+          "Ex_JumpSquat",
+          "Ex_PikePushUp",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp"
+        ]
+      },
+      "WeightedStrengthExercise": {
+        "count": 20,
+        "instances": [
+          "Ex_BarbellBackSquat",
+          "Ex_BarbellBenchPress",
+          "Ex_BarbellBentOverRow",
+          "Ex_BulgarianSplitSquat",
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_DoorframePullUp",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_InclinePushUp",
+          "Ex_LatPulldownMachine",
+          "Ex_LegPressMachine",
+          "Ex_PlyometricBoxJump",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_StandingBarbellOverheadPress"
+        ]
+      },
+      "CompoundStrengthExercise": {
+        "count": 28,
+        "instances": [
+          "Ex_BarbellBackSquat",
+          "Ex_BarbellBenchPress",
+          "Ex_BarbellBentOverRow",
+          "Ex_BodyweightSquat",
+          "Ex_BulgarianSplitSquat",
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_DeadBugCoreHold",
+          "Ex_DoorframePullUp",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellOneArmRow",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_HighIntensityBurpee",
+          "Ex_InclinePushUp",
+          "Ex_IsometricWallSit",
+          "Ex_JumpSquat",
+          "Ex_LatPulldownMachine",
+          "Ex_LegPressMachine",
+          "Ex_PikePushUp",
+          "Ex_PlyometricBoxJump",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp",
+          "Ex_StandingBarbellOverheadPress"
+        ]
+      },
+      "IsolationStrengthExercise": {
+        "count": 2,
+        "instances": [
+          "Ex_DumbbellHammerCurl",
+          "Ex_ResistanceBandBicepsCurl"
+        ]
+      },
+      "IsotonicStrengthExercise": {
+        "count": 27,
+        "instances": [
+          "Ex_BarbellBackSquat",
+          "Ex_BarbellBenchPress",
+          "Ex_BarbellBentOverRow",
+          "Ex_BodyweightSquat",
+          "Ex_BulgarianSplitSquat",
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_DoorframePullUp",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_HighIntensityBurpee",
+          "Ex_InclinePushUp",
+          "Ex_JumpSquat",
+          "Ex_LatPulldownMachine",
+          "Ex_LegPressMachine",
+          "Ex_PikePushUp",
+          "Ex_PlyometricBoxJump",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp",
+          "Ex_StandingBarbellOverheadPress"
+        ]
+      },
+      "IsometricStrengthExercise": {
+        "count": 3,
+        "instances": [
+          "Ex_DeadBugCoreHold",
+          "Ex_ForearmPlank",
+          "Ex_IsometricWallSit"
+        ]
+      },
+      "CompactSpaceExercise": {
+        "count": 19,
+        "instances": [
+          "Ex_BodyweightSquat",
+          "Ex_BulgarianSplitSquat",
+          "Ex_DeadBugCoreHold",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_InclinePushUp",
+          "Ex_IsometricWallSit",
+          "Ex_PikePushUp",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp"
+        ]
+      },
+      "HighImpactOrNoisyExercise": {
+        "count": 4,
+        "instances": [
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_HighIntensityBurpee",
+          "Ex_JumpSquat",
+          "Ex_PlyometricBoxJump"
+        ]
+      },
+      "FastingFriendlyExercise": {
+        "count": 19,
+        "instances": [
+          "Ex_BodyweightSquat",
+          "Ex_DeadBugCoreHold",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_InclinePushUp",
+          "Ex_IsometricWallSit",
+          "Ex_LatPulldownMachine",
+          "Ex_PikePushUp",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp"
+        ]
+      },
+      "HighHydrationRiskExercise": {
+        "count": 6,
+        "instances": [
+          "Ex_BarbellBackSquat",
+          "Ex_BarbellBentOverRow",
+          "Ex_ConventionalBarbellDeadlift",
+          "Ex_HighIntensityBurpee",
+          "Ex_JumpSquat",
+          "Ex_PlyometricBoxJump"
+        ]
+      },
+      "MultiConstraintSafeExercise": {
+        "count": 18,
+        "instances": [
+          "Ex_BodyweightSquat",
+          "Ex_DeadBugCoreHold",
+          "Ex_DumbbellFloorPress",
+          "Ex_DumbbellGobletSquat",
+          "Ex_DumbbellHammerCurl",
+          "Ex_DumbbellOneArmRow",
+          "Ex_ForearmPlank",
+          "Ex_GluteBridge",
+          "Ex_HalfKneelingBandOverheadPress",
+          "Ex_InclinePushUp",
+          "Ex_IsometricWallSit",
+          "Ex_PikePushUp",
+          "Ex_ResistanceBandBicepsCurl",
+          "Ex_ResistanceBandChestPress",
+          "Ex_ResistanceBandRomanianDeadlift",
+          "Ex_ResistanceBandSeatedRow",
+          "Ex_SingleLegGluteBridge",
+          "Ex_StandardPushUp"
+        ]
+      },
+      "ConstrainedIndoorEnvironment": {
+        "count": 3,
+        "instances": [
+          "Env_BoardingRoom_BodyweightOnly",
+          "Env_BoardingRoom_Minimal",
+          "Env_HotelRoom_Travel"
+        ]
+      },
+      "SpaciousIndoorEnvironment": {
+        "count": 2,
+        "instances": [
+          "Env_CommercialGym",
+          "Env_HomeGymGarage"
+        ]
+      },
+      "FedPhysiologicalContext": {
+        "count": 2,
+        "instances": [
+          "Phys_NormalFedHydrated",
+          "Phys_RamadanPostIftar_Evening"
+        ]
+      },
+      "FastingPhysiologicalContext": {
+        "count": 3,
+        "instances": [
+          "Phys_IntermittentFastingHydrated",
+          "Phys_RamadanDaytime_Midday",
+          "Phys_RamadanDaytime_PreIftar"
+        ]
+      },
+      "DryFastingDaytimeContext": {
+        "count": 2,
+        "instances": [
+          "Phys_RamadanDaytime_Midday",
+          "Phys_RamadanDaytime_PreIftar"
+        ]
+      },
+      "HydratedFastingContext": {
+        "count": 1,
+        "instances": [
+          "Phys_IntermittentFastingHydrated"
+        ]
+      },
+      "HighSpatialConstraintContext": {
+        "count": 4,
+        "instances": [
+          "Ctx_BoardingRoomBodyweight_RamadanPreIftar",
+          "Ctx_BoardingRoom_NormalFed",
+          "Ctx_BoardingRoom_RamadanMidday",
+          "Ctx_BoardingRoom_RamadanPostIftar"
+        ]
+      },
+      "HighPhysiologicalConstraintContext": {
+        "count": 2,
+        "instances": [
+          "Ctx_BoardingRoomBodyweight_RamadanPreIftar",
+          "Ctx_BoardingRoom_RamadanMidday"
+        ]
+      },
+      "DualConstraintTrainingContext": {
+        "count": 2,
+        "instances": [
+          "Ctx_BoardingRoomBodyweight_RamadanPreIftar",
+          "Ctx_BoardingRoom_RamadanMidday"
+        ]
+      }
+    }
+  },
+  "pellet_full": {
+    "reasoner": "Pellet 2.3.1 (OWL 2 DL + DL-Safe SWRL)",
+    "target_artifact": "src/ontology/artifacts/stco-with-rules.owl",
+    "consistent": true,
+    "unsatisfiable_classes": [],
+    "elapsed_sec": 20.91,
+    "error": null,
+    "swrl_rule_clauses": 23,
+    "triples_core": 4103,
+    "triples_with_rules": 5198,
+    "triples_inferred": 7105,
+    "newly_inferred_triples": 1907,
+    "inferred_relation_counts": {
+      "targetsBodyRegion": 31,
+      "sessionContainsExerciseType": 7,
+      "satisfiesSpatialDimensionsOf": 149,
+      "satisfiesEquipmentOf": 117,
+      "satisfiesAcousticImpactOf": 149,
+      "isSpatiallyCompatibleWith": 108,
+      "isSpatiallyIncompatibleWith": 35,
+      "isPhysiologicallyCompatibleWith": 120,
+      "isPhysiologicallyContraindicatedIn": 24,
+      "isSuitableForContext": 94,
+      "recommendsAdaptation": 12,
+      "hasContextualSubstitute": 17,
+      "isSkillAppropriateFor": 94,
+      "isContraindicatedForPractitioner": 13,
+      "isCandidateExerciseFor": 62
+    },
+    "all_inferred_relations_nonzero": true
+  },
+  "negative_tests": [
+    {
+      "id": "NEG-01",
+      "title": "Pelanggaran Aksioma Disjoin Kelas Utama (ExerciseType ⊓ MuscleGroup)",
+      "description": "Mengasersikan individu uji sebagai anggota ExerciseType sekaligus MuscleGroup yang bersifat AllDisjoint.",
+      "expected": "INCONSISTENT / UNSATISFIABLE",
+      "detected_contradiction": true,
+      "status": "PASS",
+      "detail": "HermiT raised OwlReadyInconsistentOntologyError as expected."
+    },
+    {
+      "id": "NEG-02",
+      "title": "Pelanggaran Disjoin Lingkungan (IndoorEnvironment ⊓ OutdoorEnvironment)",
+      "description": "Mengasersikan sebuah lokasi sebagai IndoorEnvironment sekaligus OutdoorEnvironment.",
+      "expected": "INCONSISTENT / UNSATISFIABLE",
+      "detected_contradiction": true,
+      "status": "PASS",
+      "detail": "HermiT raised OwlReadyInconsistentOntologyError as expected."
+    },
+    {
+      "id": "NEG-03",
+      "title": "Pelanggaran Batasan Datatype Facet (CompactSpaceExercise dengan Luas 6.5 m2)",
+      "description": "Mengasersikan Ex_BarbellBackSquat (requiredFloorAreaSqm = 6.5 m2) sebagai CompactSpaceExercise (<= 2.5 m2).",
+      "expected": "INCONSISTENT / UNSATISFIABLE",
+      "detected_contradiction": true,
+      "status": "PASS",
+      "detail": "HermiT raised OwlReadyInconsistentOntologyError as expected."
+    },
+    {
+      "id": "NEG-04",
+      "title": "Pelanggaran FunctionalProperty + AllDifferent pada MovementPattern",
+      "description": "Menetapkan dua MovementPattern berbeda (Pattern_HorizontalPush & Pattern_HipHinge) pada satu latihan.",
+      "expected": "INCONSISTENT / UNSATISFIABLE",
+      "detected_contradiction": true,
+      "status": "PASS",
+      "detail": "HermiT raised OwlReadyInconsistentOntologyError as expected."
+    },
+    {
+      "id": "NEG-05",
+      "title": "Pelanggaran Aksioma Puasa Kering (DryFastingDaytimeContext dengan allowsFluidIntake = true)",
+      "description": "Mengasersikan Phys_NormalFedHydrated (isFastingState=false, allowsFluidIntake=true) sebagai DryFastingDaytimeContext.",
+      "expected": "INCONSISTENT / UNSATISFIABLE",
+      "detected_contradiction": true,
+      "status": "PASS",
+      "detail": "HermiT raised OwlReadyInconsistentOntologyError as expected."
+    }
+  ],
+  "structural_audit": {
+    "metrics": {
+      "total_classes": 59,
+      "defined_classes": 21,
+      "primitive_classes": 38,
+      "object_properties": 54,
+      "object_properties_with_inverse": 18,
+      "property_chain_axioms": 3,
+      "datatype_properties": 25,
+      "named_individuals": 146,
+      "all_disjoint_axioms": 7,
+      "all_different_axioms": 17,
+      "skos_external_alignments": 64
+    },
+    "pitfalls": [
+      {
+        "code": "P04",
+        "name": "Creating unconnected ontology elements",
+        "severity": "Minor",
+        "findings_count": 0,
+        "findings": [],
+        "status": "PASS"
+      },
+      {
+        "code": "P08",
+        "name": "Missing annotations (rdfs:label, skos:prefLabel, description)",
+        "severity": "Minor",
+        "findings_count": 0,
+        "findings": [],
+        "status": "PASS"
+      },
+      {
+        "code": "P11",
+        "name": "Missing domain or range in properties",
+        "severity": "Important",
+        "findings_count": 0,
+        "findings": [],
+        "status": "PASS"
+      },
+      {
+        "code": "P22",
+        "name": "Using different naming conventions (UpperCamelCase classes / lowerCamelCase properties)",
+        "severity": "Minor",
+        "findings_count": 0,
+        "findings": [],
+        "status": "PASS"
+      },
+      {
+        "code": "P36",
+        "name": "URI contains file extension",
+        "severity": "Minor",
+        "findings_count": 0,
+        "findings": [],
+        "status": "PASS"
+      }
+    ],
+    "all_pitfalls_passed": true
+  }
+}

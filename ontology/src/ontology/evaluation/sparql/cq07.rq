@@ -1,0 +1,20 @@
+# CQ07 [CQG2 — Normal]: Kandidat latihan aman pada kondisi gym normal untuk praktisi dengan nyeri lutut (Rina)
+# menggunakan negasi tertutup (FILTER NOT EXISTS) atas relasi kontraindikasi.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?patternLabel ?equipLabel ?rpe
+WHERE {
+  stco:Practitioner_Rina_GymKneeInjury stco:hasCandidateExercise ?ex .
+  FILTER NOT EXISTS {
+    stco:Practitioner_Rina_GymKneeInjury stco:hasContraindicatedExercise ?ex .
+  }
+  ?ex rdfs:label ?exerciseLabel ;
+      stco:hasMovementPattern ?pat ;
+      stco:requiresPrimaryEquipment ?eq ;
+      stco:defaultRPE ?rpe .
+  ?pat rdfs:label ?patternLabel .
+  ?eq rdfs:label ?equipLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?patternLabel) = "en" && LANG(?equipLabel) = "en")
+}
+ORDER BY ?patternLabel ?exerciseLabel

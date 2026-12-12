@@ -1,0 +1,16 @@
+# CQ03 [CQG1 — Normal]: Inferensi regio tubuh (targetsBodyRegion via OWL 2 DL Property Chain
+# targetsPrimaryMuscle o isPartOfBodyRegion) beserta peralatan utama yang dibutuhkan.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?regionLabel ?exerciseLabel ?equipLabel
+WHERE {
+  ?ex a stco:StrengthExercise ;
+      rdfs:label ?exerciseLabel ;
+      stco:targetsBodyRegion ?reg ;
+      stco:requiresPrimaryEquipment ?eq .
+  ?reg rdfs:label ?regionLabel .
+  ?eq rdfs:label ?equipLabel .
+  FILTER(LANG(?regionLabel) = "en" && LANG(?exerciseLabel) = "en" && LANG(?equipLabel) = "en")
+}
+ORDER BY ?regionLabel ?exerciseLabel

@@ -1,0 +1,25 @@
+# CQ04 [CQG1 — Normal]: Struktur program latihan dan peresepan FITT-VP (sets, reps, RPE, rest, tempo)
+# pada sesi latihan standar maupun adaptif.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?programLabel ?freq ?sessionLabel ?durationMin ?exerciseLabel ?sets ?repsMin ?repsMax ?rpe ?restSec ?tempo
+WHERE {
+  ?prog a stco:TrainingProgram ;
+        rdfs:label ?programLabel ;
+        stco:hasWeeklyFrequency ?freq ;
+        stco:hasTrainingSession ?sess .
+  ?sess rdfs:label ?sessionLabel ;
+        stco:hasSessionDurationMin ?durationMin ;
+        stco:hasPrescribedExercise ?rx .
+  ?rx stco:prescribesExerciseType ?ex ;
+      stco:prescribedSets ?sets ;
+      stco:prescribedRepsMin ?repsMin ;
+      stco:prescribedRepsMax ?repsMax ;
+      stco:prescribedTargetRPE ?rpe ;
+      stco:prescribedRestSec ?restSec ;
+      stco:prescribedTempo ?tempo .
+  ?ex rdfs:label ?exerciseLabel .
+  FILTER(LANG(?programLabel) = "en" && LANG(?sessionLabel) = "en" && LANG(?exerciseLabel) = "en")
+}
+ORDER BY ?programLabel ?exerciseLabel

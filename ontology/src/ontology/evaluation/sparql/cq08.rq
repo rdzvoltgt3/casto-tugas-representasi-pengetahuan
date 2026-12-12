@@ -1,0 +1,19 @@
+# CQ08 [CQG3 — GAP CQ]: Latihan kekuatan yang secara otomatis terklasifikasi sebagai CompactSpaceExercise
+# (luas lantai <= 2.5 m2, plafon <= 2.2 m, benturan rendah, kebisingan rendah).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?floorArea ?ceilingM ?noiseLabel ?impactLabel
+WHERE {
+  ?ex a stco:CompactSpaceExercise ;
+      rdfs:label ?exerciseLabel ;
+      stco:requiredFloorAreaSqm ?floorArea ;
+      stco:requiredCeilingClearanceM ?ceilingM ;
+      stco:hasNoiseLevel ?nl ;
+      stco:hasImpactLevel ?il .
+  ?nl rdfs:label ?noiseLabel .
+  ?il rdfs:label ?impactLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?noiseLabel) = "en" && LANG(?impactLabel) = "en")
+}
+ORDER BY ?floorArea ?exerciseLabel

@@ -1,0 +1,128 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Adapted from Official LOT-Resources ORSD Template
+% Original Copyright 2015 Idafen Santana, María Poveda (OEG-UPM)
+% Source: https://github.com/oeg-upm/LOT-resources/tree/master/templates%20for%20ORSD
+% Filled for: Strength Training Context-Aware Ontology (STCO) v1.0.0
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Ontology Requirements Specification Document (ORSD)\\Strength Training Context-Aware Ontology (STCO)}
+\author{Tim Pengembang Ontologi KRR --- STCO}
+\date{7 Desember 2026}
+\maketitle
+
+\noindent
+\textbf{Author(s):} Tim Pengembang Ontologi KRR --- STCO \\
+\textbf{Creation date:} 2026-12-07 \\
+\textbf{Modification date:} 2026-12-07 \\
+\textbf{Project(s) related:} Tugas Besar Knowledge Representation \& Reasoning (KRR) --- Tahap 1 Pengembangan Ontologi Latihan Kekuatan (STCO v1.0.0) \\
+\textbf{Ontology IRI:} \url{https://purl.org/stco/ontology#} (Prefix: \texttt{stco:})
+
+\vspace{0.3cm}
+
+\scriptsize
+\begin{longtable}{| p{7.6cm} | p{7.6cm} |}
+\hline
+\multicolumn{2}{|c|}{\cellcolor[HTML]{A0A0A0}\textbf{\normalsize Ontology Requirements Specification Document (STCO)}} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{1. Purpose}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+Membangun \textbf{Strength Training Context-Aware Ontology (STCO)} sebagai model representasi pengetahuan formal berbasis OWL 2 DL dan aturan DL-Safe SWRL untuk domain latihan kekuatan (\textit{strength training}) secara general, dengan lapisan abstraksi konteks modular (spasial-akustik-peralatan dan fisiologis-temporal). Ontologi dirancang untuk mendukung penalaran deduktif otomatis mengenai klasifikasi gerakan, kelayakan latihan, deteksi kontraindikasi cedera/ruang/fisiologi, substitusi gerakan berbasis pola gerak dan otot primer, serta rekomendasi strategi adaptasi FITT-VP --- mencakup kondisi normal maupun tantangan latihan di kamar kos terbatas dan puasa kering siang hari bulan Ramadan --- sebagai fondasi \textit{consumable} bagi Sistem Rekomendasi (Tahap 2) dan Aplikasi (Tahap 3).
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{2. Scope}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\textbf{In-Scope:} Tipe gerakan latihan kekuatan (\texttt{ExerciseType}, \texttt{StrengthExercise}, kelas terdefinisi biomekanika dan kontekstual); anatomi muskuloskeletal (\texttt{BodyRegion}, 18 \texttt{MuscleGroup}, 7 \texttt{AnatomicalJoint}); taksonomi peralatan berbasis portabilitas; atribut biomekanika (\texttt{MovementPattern}, \texttt{MuscleActionType}, \texttt{MovementComplexity}, \texttt{ExerciseModality}, \texttt{DifficultyLevel}, skala ordinal kebisingan/benturan/metabolisme/risiko dehidrasi, \texttt{TrainingGoal}, \texttt{StrengthTrainingOutcome}); lapisan konteks general (\texttt{SpatialEnvironmentContext}, \texttt{PhysiologicalTemporalContext}, \texttt{TrainingContext}, \texttt{AdaptationStrategy}); profil praktisi \& cedera (\texttt{Practitioner}, \texttt{InjuryCondition}); serta pemrograman FITT-VP (\texttt{TrainingProgram}, \texttt{TrainingSession}, \texttt{ExercisePrescription}). \newline
+\textbf{Out-of-Scope:} Olahraga non-kekuatan murni (air, salju, bola beregu), resep nutrisi klinis rinci, diagnosis medis mendalam, sensor real-time, serta algoritma pemeringkatan/UI aplikasi (Tahap 2 \& 3).
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{3. Implementation Language}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+OWL 2 DL ($\mathcal{SROIQ}^{(D)}$) untuk TBox/RBox/ABox inti (\texttt{stco.owl}, \texttt{stco.ttl}); DL-Safe SWRL dengan atom built-in \texttt{swrlb:*} untuk aturan inferensi kontekstual (\texttt{stco-with-rules.owl}, \texttt{stco-with-rules.ttl}); graf termaterialisasi Pellet (\texttt{stco-inferred.owl}, \texttt{stco-inferred.ttl}); SPARQL 1.1 untuk validasi CQ; serta SHACL untuk validasi integritas \textit{closed-world}.
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{4. Intended End-Users}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\textbf{User 1.} Pengembang Sistem Rekomendasi (Tahap 2) dan Aplikasi (Tahap 3) yang mengonsumsi graf RDF/OWL melalui kueri SPARQL 1.1. \newline
+\textbf{User 2.} Praktisi latihan kekuatan umum maupun berkendala (mahasiswa kamar kos, praktisi saat Ramadan, pelancong). \newline
+\textbf{User 3.} Pelatih kebugaran (\textit{Strength \& Conditioning Coach}) dan pakar domain yang memelihara katalog gerakan \& resep FITT-VP. \newline
+\textbf{User 4.} Peneliti/ontologist Ilmu Komputer yang memanfaatkan kembali TBox STCO beserta pemetaan SKOS ke LiFT, OPE, PACO, EXMO, NCIt, dan UBERON.
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{5. Intended Uses}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\textbf{Use 1.} Klasifikasi dan realisasi otomatis kelas terdefinisi (\texttt{CompactSpaceExercise}, \texttt{FastingFriendlyExercise}, \texttt{MultiConstraintSafeExercise}, dll.) menggunakan \textit{reasoner} HermiT \& Pellet. \newline
+\textbf{Use 2.} Penalaran kelayakan multi-konteks (luas lantai, plafon, alat, kebisingan, benturan, batas RPE, risiko dehidrasi, tingkat kemahiran, cedera sendi). \newline
+\textbf{Use 3.} Inferensi otomatis substitusi latihan kontekstual dan strategi adaptasi FITT-VP. \newline
+\textbf{Use 4.} Penyediaan basis pengetahuan tervalidasi SHACL bagi sistem rekomendasi Tahap 2. \newline
+\textbf{Use 5.} Interoperabilitas semantik dengan 4 ontologi rujukan dan terminologi biomedis standar.
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{6. Ontology Requirements}} \\ \hline
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{a. Non-Functional Requirements}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\textbf{NFR1 (Generalitas):} Tidak ada kelas inti terbiaskan konteks khusus; kamar kos dan siang Ramadan direpresentasikan sebagai instansiasi dari abstraksi spasial dan fisiologis-temporal general. \newline
+\textbf{NFR2 (Konsistensi \& Decidability):} Bebas inkonsistensi dan 0 kelas \textit{unsatisfiable} pada HermiT (OWL 2 DL inti) serta Pellet (OWL 2 DL + SWRL). \newline
+\textbf{NFR3 (Soft Reuse \& Interoperabilitas):} Mengadopsi pola terbaik LiFT, OPE, PACO, EXMO dengan pemetaan \texttt{skos:exactMatch}/\texttt{skos:closeMatch} tanpa \textit{import bloat}. \newline
+\textbf{NFR4 (Anotasi \& Kualitas Struktural):} 100\% entitas beranotasi dwibahasa (\texttt{@en}, \texttt{@id}), konvensi \texttt{UpperCamelCase}/\texttt{lowerCamelCase}, 0 pitfall OOPS!. \newline
+\textbf{NFR5 (Serialisasi Ganda):} Tersedia dalam format RDF/XML (\texttt{.owl}) dan Turtle (\texttt{.ttl}). \newline
+\textbf{NFR6 (Consumability Tahap 2):} 100\% konforman terhadap SHACL Shapes (0 pelanggaran). \newline
+\textbf{NFR7 (Reprodusibilitas):} Seluruh pipeline pembangun, penalaran, dan evaluasi tereksekusi otomatis melalui satu perintah.
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{b. Functional Requirements: Competency Questions (CQG1--CQG5)}} \\ \hline
+
+\cellcolor[HTML]{EFEFEF}\textbf{CQG1. Domain Inti Latihan Kekuatan (Normal)} & \cellcolor[HTML]{EFEFEF}\textbf{CQG2. Keselamatan, Cedera, \& Kemahiran (Normal)} \\ \hline
+\textbf{CQ1.} Latihan apa yang menargetkan otot primer tertentu beserta sinergis dan pola geraknya? \newline
+\textbf{CQ2.} Latihan mana yang terklasifikasi otomatis sebagai Compound, Isolation, atau Isometric via OWL 2 DL? \newline
+\textbf{CQ3.} Regio tubuh apa yang ditargetkan setiap latihan (via Property Chain) dan alat utamanya? \newline
+\textbf{CQ4.} Bagaimana struktur program dan resep FITT-VP (sets, reps, RPE, rest, tempo)?
+&
+\textbf{CQ5.} Latihan apa yang sesuai dengan tingkat pengalaman praktisi (Beginner vs Intermediate)? \newline
+\textbf{CQ6.} Latihan mana yang dikontraindikasikan bagi praktisi dengan cedera sendi tertentu? \newline
+\textbf{CQ7.} Pada gym normal, kandidat latihan aman apa yang tersedia bagi praktisi dengan nyeri lutut?
+\\ \hline
+
+\cellcolor[HTML]{EFEFEF}\textbf{CQG3. Tantangan 1: Kamar Kos [GAP CQs]} & \cellcolor[HTML]{EFEFEF}\textbf{CQG4. Tantangan 2: Siang Ramadan [GAP CQs]} \\ \hline
+\textbf{CQ8 [GAP].} Latihan apa yang otomatis terklasifikasi \texttt{CompactSpaceExercise} ($\le 2.5\text{ m}^2$, plafon $\le 2.2\text{ m}$, rendah benturan/suara)? \newline
+\textbf{CQ9 [GAP].} Latihan apa yang kompatibel secara spasial, akustik, dan alat pada kamar kos $3\times 3\text{ m}$ vs tanpa alat? \newline
+\textbf{CQ10 [GAP].} Substitusi otomatis apa yang mempertahankan pola gerak \& otot primer saat latihan gym tidak muat di kamar kos? \newline
+\textbf{CQ11 [GAP].} Latihan mana yang terdeteksi tidak kompatibel secara spasial dengan kamar kos?
+&
+\textbf{CQ12 [GAP].} Latihan apa yang aman secara fisiologis pada puasa kering siang Ramadan ($\text{RPE}\le 6.5$, risiko dehidrasi rendah)? \newline
+\textbf{CQ13 [GAP].} Latihan mana yang dikontraindikasikan pada siang Ramadan akibat risiko dehidrasi tinggi? \newline
+\textbf{CQ14 [GAP].} Strategi adaptasi FITT-VP otomatis apa yang direkomendasikan pada tengah hari ($>3\text{ jam}$) vs pra-berbuka ($\le 1.5\text{ jam}$)? \newline
+\textbf{CQ15 [GAP].} Bagaimana perbandingan jumlah latihan layak di kamar kos saat siang Ramadan vs pasca-berbuka?
+\\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{CQG5. Integrasi Multi-Konteks, Recommender Consumability, \& Interoperabilitas}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\textbf{CQ16 [GAP].} Latihan apa yang secara simultan memenuhi kendala ganda kamar kos dan siang Ramadan (\texttt{MultiConstraintSafeExercise} \& \texttt{isSuitableForContext})? \newline
+\textbf{CQ17 [GAP].} Untuk profil praktisi lengkap (Andi: pemula, nyeri punggung bawah, kamar kos 3x3 m, siang Ramadan), kandidat latihan aman apa saja lengkap dengan metadata FITT-VP/spasial yang siap dikonsumsi sistem rekomendasi Tahap 2? \newline
+\textbf{CQ18.} Bagaimana pemetaan semantik SKOS (\texttt{exactMatch}/\texttt{closeMatch}) entitas STCO terhadap LiFT, OPE, PACO, EXMO, NCIt, UBERON, dan GO?
+} \\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{7. Pre-Glossary of Terms}} \\ \hline
+\cellcolor[HTML]{EFEFEF}\textbf{a. Terms from Competency Questions + Frequency} & \cellcolor[HTML]{EFEFEF}\textbf{b. Terms from Answers + Frequency} \\ \hline
+Strength Exercise (17), Context (12), Constrained Space / Kamar Kos (8), Dry Fasting / Ramadan (7), Suitable / Compatible (7), Contraindicated (5), Spatial Dimensions (5), Muscle / Primary / Synergist (5), Movement Pattern (5), Equipment (5), RPE / Intensity (5), Injury / Joint (4), FITT-VP Adaptation (4), Noise / Impact (4), Hydration Risk (4), Practitioner / Experience (4), Substitute (2), Body Region (2).
+&
+Bodyweight / Resistance Band / Dumbbell (10), Low Noise / Low Impact / Low Hydration Risk (8), Push / Pull / Squat / Hip Hinge / Core (8), Compound / Isolation / Isometric / Isotonic (6), Pectoralis / Quadriceps / Gluteus / Latissimus (6), Upper / Lower / Core Region (4), Lumbar / Knee / Shoulder / Wrist (4), Reduce Volume 30\% / Cap RPE / Rest 120s (4), SKOS Match IRI (3), Sets / Reps / Rest / Tempo (3).
+\\ \hline
+
+\multicolumn{2}{|c|}{\cellcolor[HTML]{EFEFEF}\textbf{c. Objects}} \\ \hline
+\multicolumn{2}{|p{15.6cm}|}{
+\texttt{Ex\_BarbellBackSquat}, \texttt{Ex\_BarbellBenchPress}, \texttt{Ex\_StandardPushUp}, \texttt{Ex\_InclinePushUp}, \texttt{Ex\_BodyweightSquat}, \texttt{Ex\_IsometricWallSit}, \texttt{Ex\_GluteBridge}, \texttt{Ex\_ForearmPlank}, \texttt{Ex\_DeadBugCoreHold}, \texttt{Ex\_ResistanceBandSeatedRow}, \texttt{Ex\_DumbbellGobletSquat}, \texttt{Ex\_DumbbellFloorPress}, \texttt{Ex\_DumbbellHammerCurl}, \texttt{Ex\_HighIntensityBurpee}, \texttt{Env\_CommercialGym}, \texttt{Env\_BoardingRoom\_Minimal}, \texttt{Env\_BoardingRoom\_BodyweightOnly}, \texttt{Phys\_NormalFedHydrated}, \texttt{Phys\_RamadanDaytime\_Midday}, \texttt{Phys\_RamadanDaytime\_PreIftar}, \texttt{Ctx\_BoardingRoom\_RamadanMidday}, \texttt{Practitioner\_Andi\_KosRamadanMidday}, \texttt{Injury\_LowerBackLumbarStrain}, \texttt{Adapt\_ReduceVolume30Pct}, \texttt{Adapt\_CapRPEAt7}, \texttt{Adapt\_ExtendRestInterval120s}.
+} \\ \hline
+
+\end{longtable}
+
+\end{document}

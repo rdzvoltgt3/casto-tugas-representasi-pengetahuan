@@ -1,0 +1,907 @@
+{
+ "class_diff": {
+  "StrengthExercise": {
+   "expected": 30,
+   "pellet": 30,
+   "missing": [],
+   "extra": []
+  },
+  "WeightedStrengthExercise": {
+   "expected": 20,
+   "pellet": 20,
+   "missing": [],
+   "extra": []
+  },
+  "CompoundStrengthExercise": {
+   "expected": 28,
+   "pellet": 28,
+   "missing": [],
+   "extra": []
+  },
+  "IsotonicStrengthExercise": {
+   "expected": 27,
+   "pellet": 27,
+   "missing": [],
+   "extra": []
+  },
+  "HighHydrationRiskExercise": {
+   "expected": 6,
+   "pellet": 6,
+   "missing": [],
+   "extra": []
+  },
+  "BodyweightStrengthExercise": {
+   "expected": 10,
+   "pellet": 10,
+   "missing": [],
+   "extra": []
+  },
+  "CompactSpaceExercise": {
+   "expected": 19,
+   "pellet": 19,
+   "missing": [],
+   "extra": []
+  },
+  "FastingFriendlyExercise": {
+   "expected": 19,
+   "pellet": 19,
+   "missing": [],
+   "extra": []
+  },
+  "MultiConstraintSafeExercise": {
+   "expected": 18,
+   "pellet": 18,
+   "missing": [],
+   "extra": []
+  },
+  "HighImpactOrNoisyExercise": {
+   "expected": 4,
+   "pellet": 4,
+   "missing": [],
+   "extra": []
+  },
+  "IsometricStrengthExercise": {
+   "expected": 3,
+   "pellet": 3,
+   "missing": [],
+   "extra": []
+  },
+  "IsolationStrengthExercise": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  },
+  "ConstrainedIndoorEnvironment": {
+   "expected": 3,
+   "pellet": 3,
+   "missing": [],
+   "extra": []
+  },
+  "SpaciousIndoorEnvironment": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  },
+  "FastingPhysiologicalContext": {
+   "expected": 3,
+   "pellet": 3,
+   "missing": [],
+   "extra": []
+  },
+  "HydratedFastingContext": {
+   "expected": 1,
+   "pellet": 1,
+   "missing": [],
+   "extra": []
+  },
+  "DryFastingDaytimeContext": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  },
+  "FedPhysiologicalContext": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  },
+  "HighSpatialConstraintContext": {
+   "expected": 4,
+   "pellet": 4,
+   "missing": [],
+   "extra": []
+  },
+  "HighPhysiologicalConstraintContext": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  },
+  "DualConstraintTrainingContext": {
+   "expected": 2,
+   "pellet": 2,
+   "missing": [],
+   "extra": []
+  }
+ },
+ "relation_diff": {
+  "isSpatiallyIncompatibleWith": {
+   "expected": 35,
+   "pellet": 35,
+   "missing": [],
+   "extra": []
+  },
+  "satisfiesSpatialDimensionsOf": {
+   "expected": 149,
+   "pellet": 149,
+   "missing": [],
+   "extra": []
+  },
+  "satisfiesAcousticImpactOf": {
+   "expected": 149,
+   "pellet": 149,
+   "missing": [],
+   "extra": []
+  },
+  "satisfiesEquipmentOf": {
+   "expected": 117,
+   "pellet": 117,
+   "missing": [],
+   "extra": []
+  },
+  "isPhysiologicallyCompatibleWith": {
+   "expected": 120,
+   "pellet": 120,
+   "missing": [],
+   "extra": []
+  },
+  "isPhysiologicallyContraindicatedIn": {
+   "expected": 22,
+   "pellet": 22,
+   "missing": [],
+   "extra": []
+  },
+  "isSpatiallyCompatibleWith": {
+   "expected": 108,
+   "pellet": 108,
+   "missing": [],
+   "extra": []
+  },
+  "isSuitableForContext": {
+   "expected": 94,
+   "pellet": 94,
+   "missing": [],
+   "extra": []
+  },
+  "recommendsAdaptation": {
+   "expected": 12,
+   "pellet": 12,
+   "missing": [],
+   "extra": []
+  },
+  "hasContextualSubstitute": {
+   "expected": 17,
+   "pellet": 17,
+   "missing": [],
+   "extra": []
+  },
+  "isContraindicatedForPractitioner": {
+   "expected": 13,
+   "pellet": 13,
+   "missing": [],
+   "extra": []
+  },
+  "isSkillAppropriateFor": {
+   "expected": 94,
+   "pellet": 94,
+   "missing": [],
+   "extra": []
+  },
+  "isCandidateExerciseFor": {
+   "expected": 62,
+   "pellet": 62,
+   "missing": [],
+   "extra": []
+  },
+  "targetsBodyRegion": {
+   "expected": 31,
+   "pellet": 31,
+   "missing": [],
+   "extra": []
+  },
+  "hasContraindicatedExercise_chain": {
+   "expected": 13,
+   "pellet": 13,
+   "missing": [],
+   "extra": []
+  }
+ },
+ "gaps": {
+  "spatial_undecided": [
+   [
+    "Ex_BarbellBackSquat",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_BarbellBackSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BulgarianSplitSquat",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_BulgarianSplitSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_BoardingRoom_Minimal"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_HalfKneelingBandOverheadPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_InclinePushUp",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_InclinePushUp",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_LatPulldownMachine",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_LatPulldownMachine",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_PlyometricBoxJump",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_ResistanceBandBicepsCurl",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandChestPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandRomanianDeadlift",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandSeatedRow",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Env_OutdoorCalisthenicsPark"
+   ]
+  ],
+  "phys_undecided": [
+   [
+    "Ex_BarbellBackSquat",
+    "Phys_IntermittentFastingHydrated"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Phys_IntermittentFastingHydrated"
+   ],
+   [
+    "Ex_HighIntensityBurpee",
+    "Phys_IntermittentFastingHydrated"
+   ],
+   [
+    "Ex_HighIntensityBurpee",
+    "Phys_RamadanPostIftar_Evening"
+   ],
+   [
+    "Ex_JumpSquat",
+    "Phys_IntermittentFastingHydrated"
+   ],
+   [
+    "Ex_LatPulldownMachine",
+    "Phys_RamadanDaytime_Midday"
+   ],
+   [
+    "Ex_PikePushUp",
+    "Phys_RamadanDaytime_Midday"
+   ],
+   [
+    "Ex_PlyometricBoxJump",
+    "Phys_IntermittentFastingHydrated"
+   ]
+  ],
+  "candidate_but_contraindicated": [
+   [
+    "Ex_BodyweightSquat",
+    "Practitioner_Rina_GymKneeInjury"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Practitioner_Rina_GymKneeInjury"
+   ],
+   [
+    "Ex_IsometricWallSit",
+    "Practitioner_Rina_GymKneeInjury"
+   ]
+  ],
+  "fastingfriendly_but_not_phys_compatible_midday": [
+   "Ex_LatPulldownMachine",
+   "Ex_PikePushUp"
+  ],
+  "context_hours_window_unhandled_(1.5,3]": [],
+  "weighted_but_bodyweight_modality": [
+   "Ex_BulgarianSplitSquat",
+   "Ex_DoorframePullUp",
+   "Ex_InclinePushUp"
+  ],
+  "noise_only_violations_not_flagged": [],
+  "ceiling_only_violations_not_flagged": [],
+  "equipment_only_violations_not_flagged": [
+   [
+    "Ex_BarbellBackSquat",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_BarbellBackSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_BulgarianSplitSquat",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_BulgarianSplitSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_BoardingRoom_Minimal"
+   ],
+   [
+    "Ex_DoorframePullUp",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellFloorPress",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellGobletSquat",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellHammerCurl",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_DumbbellOneArmRow",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_HalfKneelingBandOverheadPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_InclinePushUp",
+    "Env_HotelRoom_Travel"
+   ],
+   [
+    "Ex_InclinePushUp",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_LatPulldownMachine",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_LatPulldownMachine",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_PlyometricBoxJump",
+    "Env_OutdoorCalisthenicsPark"
+   ],
+   [
+    "Ex_ResistanceBandBicepsCurl",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandChestPress",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandRomanianDeadlift",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_ResistanceBandSeatedRow",
+    "Env_BoardingRoom_BodyweightOnly"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Env_HomeGymGarage"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Env_OutdoorCalisthenicsPark"
+   ]
+  ]
+ },
+ "cq": {
+  "CQ01": {
+   "expected": 6,
+   "sparql": 6,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ02": {
+   "expected": 33,
+   "sparql": 33,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ03": {
+   "expected": 31,
+   "sparql": 31,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ04": {
+   "expected": 7,
+   "sparql": 7,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ05": {
+   "expected": 4,
+   "sparql": 4,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ06": {
+   "expected": 13,
+   "sparql": 13,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ07": {
+   "expected": 14,
+   "sparql": 14,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ08": {
+   "expected": 19,
+   "sparql": 19,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ09": {
+   "expected": 28,
+   "sparql": 28,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ10": {
+   "expected": 16,
+   "sparql": 16,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ11": {
+   "expected": 10,
+   "sparql": 10,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ12": {
+   "expected": 17,
+   "sparql": 17,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ13": {
+   "expected": 11,
+   "sparql": 11,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ14": {
+   "expected": 10,
+   "sparql": 10,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ15": {
+   "expected": 2,
+   "sparql": 2,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ16": {
+   "expected": 17,
+   "sparql": 17,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  "CQ17": {
+   "expected": 16,
+   "sparql": 16,
+   "missing": [],
+   "extra": [],
+   "match": true
+  }
+ },
+ "details": {
+  "CQ15_midday": [
+   "Bodyweight Glute Bridge",
+   "Dead Bug Isometric Hold",
+   "Dumbbell Floor Press",
+   "Dumbbell Goblet Squat",
+   "Forearm Plank",
+   "Half-Kneeling Band Overhead Press",
+   "Incline Push-Up (Elevated Surface)",
+   "Isometric Wall Sit",
+   "Resistance Band Biceps Curl",
+   "Resistance Band Chest Press",
+   "Resistance Band Romanian Deadlift",
+   "Resistance Band Seated Row",
+   "Single-Leg Glute Bridge",
+   "Standard Push-Up",
+   "Standing Dumbbell Hammer Curl",
+   "Supported One-Arm Dumbbell Row",
+   "Tempo Bodyweight Squat"
+  ],
+  "CQ15_postiftar": [
+   "Bodyweight Glute Bridge",
+   "Bulgarian Split Squat",
+   "Dead Bug Isometric Hold",
+   "Dumbbell Floor Press",
+   "Dumbbell Goblet Squat",
+   "Forearm Plank",
+   "Half-Kneeling Band Overhead Press",
+   "Incline Push-Up (Elevated Surface)",
+   "Isometric Wall Sit",
+   "Pike Push-Up",
+   "Resistance Band Biceps Curl",
+   "Resistance Band Chest Press",
+   "Resistance Band Romanian Deadlift",
+   "Resistance Band Seated Row",
+   "Single-Leg Glute Bridge",
+   "Standard Push-Up",
+   "Standing Dumbbell Hammer Curl",
+   "Supported One-Arm Dumbbell Row",
+   "Tempo Bodyweight Squat"
+  ],
+  "CQ17_andi": [
+   "Bodyweight Glute Bridge",
+   "Dead Bug Isometric Hold",
+   "Dumbbell Floor Press",
+   "Dumbbell Goblet Squat",
+   "Forearm Plank",
+   "Half-Kneeling Band Overhead Press",
+   "Incline Push-Up (Elevated Surface)",
+   "Isometric Wall Sit",
+   "Resistance Band Biceps Curl",
+   "Resistance Band Chest Press",
+   "Resistance Band Romanian Deadlift",
+   "Resistance Band Seated Row",
+   "Standard Push-Up",
+   "Standing Dumbbell Hammer Curl",
+   "Supported One-Arm Dumbbell Row",
+   "Tempo Bodyweight Squat"
+  ],
+  "candidates_per_practitioner": {
+   "Practitioner_Andi_KosRamadanMidday": [
+    "Ex_BodyweightSquat",
+    "Ex_DeadBugCoreHold",
+    "Ex_DumbbellFloorPress",
+    "Ex_DumbbellGobletSquat",
+    "Ex_DumbbellHammerCurl",
+    "Ex_DumbbellOneArmRow",
+    "Ex_ForearmPlank",
+    "Ex_GluteBridge",
+    "Ex_HalfKneelingBandOverheadPress",
+    "Ex_InclinePushUp",
+    "Ex_IsometricWallSit",
+    "Ex_ResistanceBandBicepsCurl",
+    "Ex_ResistanceBandChestPress",
+    "Ex_ResistanceBandRomanianDeadlift",
+    "Ex_ResistanceBandSeatedRow",
+    "Ex_StandardPushUp"
+   ],
+   "Practitioner_Fajar_KosRamadanPreIftar": [
+    "Ex_BodyweightSquat",
+    "Ex_GluteBridge",
+    "Ex_InclinePushUp",
+    "Ex_PikePushUp",
+    "Ex_SingleLegGluteBridge",
+    "Ex_StandardPushUp"
+   ],
+   "Practitioner_Budi_GymNormal": [
+    "Ex_BarbellBackSquat",
+    "Ex_BarbellBenchPress",
+    "Ex_BarbellBentOverRow",
+    "Ex_BodyweightSquat",
+    "Ex_BulgarianSplitSquat",
+    "Ex_ConventionalBarbellDeadlift",
+    "Ex_DumbbellFloorPress",
+    "Ex_DumbbellGobletSquat",
+    "Ex_DumbbellHammerCurl",
+    "Ex_DumbbellOneArmRow",
+    "Ex_GluteBridge",
+    "Ex_HalfKneelingBandOverheadPress",
+    "Ex_InclinePushUp",
+    "Ex_LatPulldownMachine",
+    "Ex_LegPressMachine",
+    "Ex_PikePushUp",
+    "Ex_ResistanceBandBicepsCurl",
+    "Ex_ResistanceBandChestPress",
+    "Ex_ResistanceBandRomanianDeadlift",
+    "Ex_ResistanceBandSeatedRow",
+    "Ex_SingleLegGluteBridge",
+    "Ex_StandardPushUp",
+    "Ex_StandingBarbellOverheadPress"
+   ],
+   "Practitioner_Rina_GymKneeInjury": [
+    "Ex_BodyweightSquat",
+    "Ex_DeadBugCoreHold",
+    "Ex_DumbbellFloorPress",
+    "Ex_DumbbellGobletSquat",
+    "Ex_DumbbellHammerCurl",
+    "Ex_DumbbellOneArmRow",
+    "Ex_ForearmPlank",
+    "Ex_GluteBridge",
+    "Ex_HalfKneelingBandOverheadPress",
+    "Ex_InclinePushUp",
+    "Ex_IsometricWallSit",
+    "Ex_LatPulldownMachine",
+    "Ex_ResistanceBandBicepsCurl",
+    "Ex_ResistanceBandChestPress",
+    "Ex_ResistanceBandRomanianDeadlift",
+    "Ex_ResistanceBandSeatedRow",
+    "Ex_StandardPushUp"
+   ]
+  },
+  "substitutes": [
+   [
+    "Ex_BarbellBackSquat",
+    "Ex_BodyweightSquat"
+   ],
+   [
+    "Ex_BarbellBackSquat",
+    "Ex_DumbbellGobletSquat"
+   ],
+   [
+    "Ex_BarbellBackSquat",
+    "Ex_IsometricWallSit"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Ex_DumbbellFloorPress"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Ex_InclinePushUp"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Ex_ResistanceBandChestPress"
+   ],
+   [
+    "Ex_BarbellBenchPress",
+    "Ex_StandardPushUp"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Ex_DumbbellOneArmRow"
+   ],
+   [
+    "Ex_BarbellBentOverRow",
+    "Ex_ResistanceBandSeatedRow"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Ex_GluteBridge"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Ex_ResistanceBandRomanianDeadlift"
+   ],
+   [
+    "Ex_ConventionalBarbellDeadlift",
+    "Ex_SingleLegGluteBridge"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Ex_BodyweightSquat"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Ex_DumbbellGobletSquat"
+   ],
+   [
+    "Ex_LegPressMachine",
+    "Ex_IsometricWallSit"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Ex_HalfKneelingBandOverheadPress"
+   ],
+   [
+    "Ex_StandingBarbellOverheadPress",
+    "Ex_PikePushUp"
+   ]
+  ]
+ }
+}

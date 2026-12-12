@@ -1,0 +1,18 @@
+# CQ13 [CQG4 — GAP CQ]: Latihan kekuatan yang DIKONTRAINDIKASIKAN secara fisiologis (SWRL R8)
+# pada puasa kering siang hari bulan Ramadan akibat risiko dehidrasi melampaui batas.
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?rpe ?hydLabel ?metabLabel
+WHERE {
+  ?ex stco:isPhysiologicallyContraindicatedIn stco:Phys_RamadanDaytime_Midday ;
+      rdfs:label ?exerciseLabel ;
+      stco:defaultRPE ?rpe ;
+      stco:hasHydrationRisk ?hr ;
+      stco:hasMetabolicDemand ?md .
+  ?hr rdfs:label ?hydLabel .
+  ?md rdfs:label ?metabLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?hydLabel) = "en" && LANG(?metabLabel) = "en")
+}
+ORDER BY DESC(?rpe) ?exerciseLabel

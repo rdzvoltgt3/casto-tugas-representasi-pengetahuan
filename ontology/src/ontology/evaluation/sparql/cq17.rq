@@ -1,0 +1,26 @@
+# CQ17 [CQG5 — GAP CQ / Recommender Consumability]: Kueri siap-pakai bagi sistem rekomendasi Tahap 2
+# untuk profil lengkap Andi (pemula, tujuan pemeliharaan kekuatan, riwayat nyeri punggung bawah,
+# kamar kos 3x3m alat minimal, puasa siang hari Ramadan) — menyaring kontraindikasi cedera & menyertakan
+# metadata penuh untuk pemeringkatan/penyusunan sesi.
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?regionLabel ?patternLabel ?equipLabel ?floorArea ?rpe
+WHERE {
+  stco:Practitioner_Andi_KosRamadanMidday stco:hasCandidateExercise ?ex .
+  FILTER NOT EXISTS {
+    stco:Practitioner_Andi_KosRamadanMidday stco:hasContraindicatedExercise ?ex .
+  }
+  ?ex rdfs:label ?exerciseLabel ;
+      stco:targetsBodyRegion ?reg ;
+      stco:hasMovementPattern ?pat ;
+      stco:requiresPrimaryEquipment ?eq ;
+      stco:requiredFloorAreaSqm ?floorArea ;
+      stco:defaultRPE ?rpe .
+  ?reg rdfs:label ?regionLabel .
+  ?pat rdfs:label ?patternLabel .
+  ?eq rdfs:label ?equipLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?regionLabel) = "en" && LANG(?patternLabel) = "en" && LANG(?equipLabel) = "en")
+}
+ORDER BY ?regionLabel ?patternLabel ?exerciseLabel

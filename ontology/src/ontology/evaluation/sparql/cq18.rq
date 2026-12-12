@@ -1,0 +1,21 @@
+# CQ18 [CQG5 — Interoperability]: Pemetaan semantik (SKOS exactMatch/closeMatch) entitas STCO
+# terhadap empat ontologi referensi (LiFT, OPE, PACO, EXMO) dan terminologi biomedis (NCIt, UBERON, GO).
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?entityLabel ?matchType ?externalIRI
+WHERE {
+  VALUES (?pred ?matchType) {
+    (skos:exactMatch "skos:exactMatch")
+    (skos:closeMatch "skos:closeMatch")
+    (skos:broadMatch "skos:broadMatch")
+    (skos:narrowMatch "skos:narrowMatch")
+    (skos:relatedMatch "skos:relatedMatch")
+  }
+  ?entity ?pred ?externalIRI ;
+          rdfs:label ?entityLabel .
+  FILTER(STRSTARTS(STR(?entity), "https://purl.org/stco/ontology#"))
+  FILTER(LANG(?entityLabel) = "en")
+}
+ORDER BY ?matchType ?entityLabel ?externalIRI

@@ -1,0 +1,4 @@
+rdflib>=7.0.0
+owlready2==0.47  # 0.51 bundles a Pellet build that needs Java 25
+pyshacl>=0.26.0
+markdown>=3.6

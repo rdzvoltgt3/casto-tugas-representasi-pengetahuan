@@ -1,0 +1,139 @@
+## Spesifikasi Tugas Besar
+
+### 1. Garis Besar Tahapan
+- Tahap 1: Mengembangkan ontologi latihan kekuatan.
+- Tahap 2: Mengembangkan sistem rekomendasi berbasis ontologi yang sudah dibuat.
+- Tahap 3: Mengembangkan aplikasi yang bernilai dengan memanfaatkan sistem rekomendasi tersebut.
+
+### 2. Tahap 1: Spesifikasi Ontologi
+- Fokus: Ontolologi untuk latihan kekuatan.
+- Tantangan:
+  - Ontologi wajib dapat menangani jenis latihan di kamar kos yang terbatas baik secara alat maupun dimensi ruangan.
+  - Ontologi wajib dapat menangani jenis latihan pada waktu siang di bulan Ramadan.
+  - Pada tahapan pendefinisian sekumpulan pertanyaan kompetensi diwajibkan untuk mendefinisikan beberapa pertanyaan yang tidak atau belum mampu dijawab oleh keempat ontologi referensi.
+- Eksistensi tantangan berimplikasi pada munculnya konteks, tetapi ontologi tetap wajib dikembangkan ke arah yang cenderung *general* tanpa terlalu terbiaskan oleh konteks—sehingga konteks tetap terakomodasi tanpa mengubah esensi latihan kekuatan secara umum.
+- Ontologi-Ontologi sebagai Referensi:
+  - Linked Fitness Training (LiFT): https://nkos.dublincore.org/2022NKOSworkshop/Coladangelo-Linked%20Fitness%20Training%20(LiFT)%20Ontology-PPT.pdf
+  - Ontology of Physical Exercises (OPE): https://bioportal.bioontology.org/ontologies/OPE
+  - Physical Activity Ontology (PACO): https://bioportal.bioontology.org/ontologies/PACO
+  - Exercise Medicine Ontology (EXMO): https://bioportal.bioontology.org/ontologies/EXMO
+- Metodologi Rekayasa Ontologi: Ontology Development 101 oleh Noy dan McGuinness (2001)—biasa disingkat sebagai OD101.
+- Terdapat perumusan aturan untuk ontologi.
+- Fokus untuk membangun ontologi-nya, bukan sistem rekomendasinya, dengan tetap memperhatikan aspek keterpakaian ontologi pada sistem rekomendasi nantinya.
+- Pertanyaan kompetensi tetap ada yang harus mencakup kondisi normal bukan hanya dari *constraint*/tantangan/konteks saja.
+- Tidak perlu memasukkan semua isi dari ontologi-ontologi referensi yang diperintahkan—Wajib tetap memasukkan yang relevan (atau setidaknya ada yang terinspirasi) sedemikian sehingga ontologi secara *clarity* berdiri dengan baik dan sesuai cakupan.
+
+### 3. Tahap 1: Artefak Keluaran
+- Laporan utama terstruktur yang berekstensi `.pdf`.
+- *Ontology Requirements Specification Document* (ORSD)—dengan templat acuan resmi: https://github.com/oeg-upm/LOT-resources/tree/master/templates%20for%20ORSD
+- Berkas ontologi dalam format serialisasi `RDF/XML` dan `turtle`.
+- Bukti Evaluasi Ontologi
+  - Prasyarat (acuan evaluasi)
+    - ORSD
+      - definisi: dokumen spesifikasi kebutuhan ontologi (tujuan, ruang lingkup, pengguna, use case, requirement fungsional dan non-fungsional)
+      - tujuan: menetapkan apa arti "benar" dan "tepat" sebelum menilai
+    - Competency Questions (CQs)
+      - definisi: pertanyaan yang harus bisa dijawab ontologi
+      - syarat: setiap CQ testable, punya bentuk SPARQL dan expected answer
+    - Data contoh (instance) dan expected result
+      - tujuan: bahan uji CQ dan SHACL
+    - Traceability: CQ → requirement → kelas/properti/axiom
+    - Berkas ontologi
+      - catatan: ini objek yang diuji, bukan acuan
+    - Catatan: ORSD dan CQ cukup jelas dan stabil, bukan final selamanya; revisi dicatat
+
+  - Verifikasi — apakah ontologi dibangun dengan benar terhadap spesifikasinya
+    - Sintaks dan well-formedness
+      - definisi: berkas bisa di-parse dan semua deklarasi (IRI, entitas, axiom) valid
+      - tujuan: memastikan ontologi bisa diproses tool apa pun
+      - tool: Protégé, OWL API, ROBOT, rdflib
+      - flow: load → parse → serialisasi ulang → bandingkan hasilnya
+      - bukti: log parse tanpa error
+    - Kesesuaian profil OWL (aspek formal)
+      - definisi: ontologi hanya memakai konstruk dari profil yang dituju (DL/EL/QL/RL)
+      - tujuan: menjamin reasoning decidable dan efisien sesuai kebutuhan
+      - tool: OWL API Profile Checker, Protégé, ROBOT
+      - flow: tentukan profil target → jalankan checker → perbaiki konstruk yang melanggar
+      - bukti: laporan pelanggaran profil (idealnya kosong)
+    - Konsistensi dan satisfiability
+      - definisi: tidak ada kontradiksi logis, dan setiap kelas bisa memiliki instance (tidak unsatisfiable)
+      - tujuan: dasar semua evaluasi lain; ontologi inkonsisten membuat inferensi apa pun valid (tidak berguna)
+      - tool: HermiT, Pellet, ELK, Konclude, FaCT++; robot reason; Protégé Explanation Workbench
+      - flow: jalankan reasoner → daftar kelas unsatisfiable → minta penjelasan (justification) → perbaiki axiom → ulangi
+      - bukti: reasoner log, daftar unsatisfiable (kosong), inferred hierarchy yang sudah ditinjau
+    - Kelengkapan logis (logical completeness)
+      - definisi: axiom cukup eksplisit agar inferensi yang diinginkan memang terjadi (disjointness, domain/range, karakteristik properti, definisi ekuivalen, restriction)
+      - tujuan: mencegah ontologi "kurang spesifik" sehingga reasoner tidak bisa menyimpulkan apa yang kita maksud
+      - tool: reasoner, OOPS!, query SPARQL/DL Query untuk entailment yang diharapkan
+      - flow: daftar inferensi yang diharapkan dari CQ → uji entailment → temukan axiom yang hilang → tambahkan
+      - catatan: ini BUKAN kelengkapan cakupan domain (itu masuk validasi)
+      - bukti: daftar entailment yang lulus/gagal
+    - Pitfall modeling dan kesalahan pemodelan umum
+      - definisi: pola kesalahan yang berulang (circularity, partition error, redundansi, domain/range hilang, relasi inverse hilang, penamaan tidak konsisten, kelas tanpa definisi)
+      - tujuan: menangkap cacat desain yang lolos dari reasoner
+      - tool: OOPS! (katalog pitfall P01 dst.), robot report, OBO Dashboard
+      - flow: scan otomatis → triase temuan (kritis/penting/minor) → perbaiki atau catat alasan pengecualian
+      - bukti: laporan OOPS!/robot report dengan keputusan per temuan
+    - Metrik struktural
+      - definisi: ukuran kuantitatif struktur (jumlah kelas/properti, kedalaman, branching factor, kepadatan relasi, annotation richness, kohesi)
+      - tujuan: indikator bentuk ontologi (terlalu datar? terlalu dalam? miskin anotasi?); bukan penentu benar/salah
+      - tool: OntoMetrics, OWL API, Protégé
+      - flow: hitung metrik → bandingkan dengan ontologi sejenis atau versi sebelumnya → selidiki anomali
+      - bukti: tabel metrik per versi
+    - Analisis ontologis
+      - definisi: penilaian kebenaran konseptual taksonomi dan kesesuaian dengan upper ontology
+      - tujuan: memastikan hubungan subclass-of masuk akal secara filosofis
+      - isi:
+        - OntoClean: rigidity (+R/~R/-R), identity, unity, dependence
+          - contoh rigiditas: Person (rigid) boleh menjadi superclass Student (anti-rigid); kebalikannya salah
+        - alignment ke upper ontology (BFO, DOLCE) bila relevan
+      - tool: anotasi meta-properti manual (tabel/spreadsheet), plugin Protégé, BFO/DOLCE
+      - flow: anotasi meta-properti tiap kelas → terapkan aturan constraint OntoClean → temukan pelanggaran → restrukturisasi (misalnya pisahkan Role dari Type)
+      - bukti: tabel meta-properti dan daftar pelanggaran yang diperbaiki
+    - Pemenuhan CQ
+      - definisi: setiap CQ dijawab ontologi (dan data contoh) sesuai expected answer
+      - tujuan: membuktikan ontologi memenuhi spesifikasi fungsionalnya
+      - tool: SPARQL (Jena, RDF4J, GraphDB), robot verify, TESTaLOD
+      - flow: CQ → query SPARQL → jalankan → bandingkan dengan expected answer
+      - catatan: robot verify menganggap hasil query yang tidak kosong sebagai pelanggaran, jadi tulis tes sebagai "query yang menemukan jawaban yang salah/hilang"
+      - bukti: tabel CQ → query → hasil → lulus/gagal (dasar traceability)
+    - Validasi constraint data (SHACL)
+      - definisi: data (instance) memenuhi aturan bentuk yang kita tetapkan
+      - tujuan: melengkapi OWL, yang bersifat open-world dan tidak melarang data tidak lengkap
+      - tool: pySHACL, TopBraid SHACL, ShEx
+      - flow: tulis shapes dari requirement → validasi data contoh → analisis violation report
+      - bukti: shapes file dan validation report
+    - Dokumentasi, reuse, FAIR
+      - definisi: label, definisi, anotasi, lisensi, versioning, IRI persisten, reuse ontologi standar
+      - tujuan: ontologi bisa dipahami, dipakai ulang, dan dipelihara
+      - tool: FOOPS!, WIDOCO, robot report
+      - flow: periksa kelengkapan metadata → generate dokumentasi → nilai skor FAIR → perbaiki
+      - bukti: dokumentasi publik, skor FOOPS!, lisensi dan versi IRI
+
+  - Validasi — apakah ini ontologi yang tepat untuk kebutuhan dan domain nyata
+    - Catatan umum: butuh pihak atau data di luar tim pembangun; dijalankan setelah verifikasi relatif bersih
+    - Review pakar domain (manusia)
+      - tujuan: memeriksa kebenaran makna definisi, hierarki, dan kelengkapan konsep
+      - flow: walkthrough atau wawancara → kuesioner terstruktur → hitung kesepakatan antar-pakar (Cohen's kappa) → revisi
+      - bukti: catatan review, skor kesepakatan
+    - Berbasis korpus atau gold standard (data eksternal)
+      - tujuan: mengukur cakupan dan kesesuaian dengan realita domain (di sinilah completeness terhadap domain dinilai)
+      - tool: ekstraksi istilah (spaCy, TermSuite), ontologi referensi
+      - flow: ekstrak istilah korpus → cocokkan ke ontologi → hitung precision, recall, F1 → telaah konsep yang hilang atau berlebih
+      - bukti: tabel metrik dan daftar gap
+    - Berbasis tugas atau aplikasi
+      - tujuan: mengukur kegunaan nyata di sistem target
+      - flow: pasang ontologi (semantic search, QA, integrasi data) → ukur metrik tugas → bandingkan dengan baseline tanpa ontologi
+      - bukti: hasil eksperimen dan perbandingan baseline
+    - Evaluasi pengguna
+      - tujuan: menilai usability, kemudahan dipahami, dan kecocokan dengan use case
+      - flow: uji coba dengan pengguna → SUS atau kuesioner → analisis umpan balik
+      - bukti: skor SUS dan temuan
+    - Non-fungsional di dunia nyata
+      - tujuan: performa reasoning/query, skalabilitas, dan maintainability pada data dan beban riil
+      - catatan: benchmark terkontrol terhadap requirement ORSD termasuk verifikasi; yang ini tentang kondisi produksi
+      - bukti: benchmark dan monitoring
+
+  - Urutan pelaksanaan
+    - Prasyarat → verifikasi 1–3 (teknis dasar) → 4–6 (kualitas) → 7 (konseptual) → 8–9 (spesifikasi dan data) → 10 → perbaiki dan ulangi → validasi 1–5 → revisi → CI
+    - Item verifikasi 1–6, 8–9 sebaiknya masuk CI (ROBOT/ODK/GitHub Actions)

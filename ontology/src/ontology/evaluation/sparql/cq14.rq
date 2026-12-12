@@ -1,0 +1,17 @@
+# CQ14 [CQG4 — GAP CQ]: Strategi adaptasi FITT-VP yang direkomendasikan secara deduktif (SWRL R10a-R10f)
+# untuk konteks puasa siang hari Ramadan (membandingkan tengah hari vs sore menjelang berbuka / pre-iftar).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?contextLabel ?hoursUntilRehyd ?adaptLabel
+WHERE {
+  VALUES ?ctx { stco:Ctx_BoardingRoom_RamadanMidday stco:Ctx_BoardingRoomBodyweight_RamadanPreIftar }
+  ?ctx rdfs:label ?contextLabel ;
+       stco:hasPhysiologicalContext ?phys ;
+       stco:recommendsAdaptation ?adapt .
+  ?phys stco:hoursUntilRehydration ?hoursUntilRehyd .
+  ?adapt rdfs:label ?adaptLabel .
+  FILTER(LANG(?contextLabel) = "en" && LANG(?adaptLabel) = "en")
+}
+ORDER BY ?contextLabel ?adaptLabel

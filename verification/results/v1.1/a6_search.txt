@@ -1,0 +1,110 @@
+
+## space/room/floor area
+  PACO  (  0): 
+  exmo  ( 13): BFO_0000006 [spatial region], BFO_0000009 [two-dimensional spatial region], BFO_0000018 [zero-dimensional spatial region], BFO_0000026 [one-dimensional spatial region], BFO_0000028 [three-dimensional spatial region], BFO_0000038 [one-dimensional temporal region], BFO_0000142 [one-dimensional continuant fiat boundary], BFO_0000146 [two-dimensional continuant fiat boundary], BFO_0000147 [zero-dimensional continuant fiat boundar], BFO_0000148 [zero-dimensional temporal region], RO_0002163 [spatially disjoint from], RO_0002379 [spatially coextensive with], RO_0002171 [mutually spatially disjoint with]
+  OPE   (  0): 
+
+## ceiling/height clearance
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## noise/impact/neighbour
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## home/indoor environment
+  PACO  (  4): Boogieboarding, Indoor, Shuffleboarding, Skateboarding
+  exmo  (  1): EXMO_0000091 [home exercise]
+  OPE   (  0): 
+
+## fasting/Ramadan
+  PACO  (  1): Fast
+  exmo  (  2): EXMO_0000303 [fasting plasma glucose], NCIT_C80400 [FBS]
+  OPE   (  0): 
+
+## hydration/dehydration
+  PACO  (  2): Tennis_for_2_hours_everyday_until_panting_and_sweating_a_lot, make_you_sweat_a_lot
+  exmo  (  0): 
+  OPE   (  0): 
+
+## RPE / perceived exertion
+  PACO  (  0): 
+  exmo  (  1): NCIT_C122028 [RPE]
+  OPE   (  0): 
+
+## intensity
+  PACO  (  9): High_intensity_interval_training, Intensity, hasIntensity, isIntensityOf, Orange_theory_1_hour_class_once_per_week_with_vigorous_intensity, high_intensity_interval_training_for_1_hour_twice_per_week, moderate_intensity_cycling_for_45_minutes_2_times_per_week, running_for_30_minutes_twice_a_week_with_moderate_intensity, swimming_for_30_minutes_3_times_per_week_with_moderate_intensity
+  exmo  (  7): EXMO_0000183 [moderate walk], EXMO_0000331 [moderate-intensity physical activity], EXMO_0000332 [vigorous-intensity physical activity], EXMO_0000346 [high-intensity functional training], EXMO_0000395 [light-intensity physical activity], NCIT_C172473 [EXCINTSY], NCIT_C185297 [HIIT]
+  OPE   (  0): 
+
+## contraindication
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## injury
+  PACO  (  0): 
+  exmo  (  6): EXMO_0000361 [rotator cuff injury], EXMO_0000363 [injury of cruciate ligament of knee], NCIT_C110943 [Muscle/Tendon Damage], NCIT_C34405 [Sports Injury], NCIT_C50750 [Spinal Cord Injury], OGMS_0000102 [injury]
+  OPE   ( 19): Ankle_Injury, Back_Injury, Bone_Injury, Bursa_Injury, Cartilage_Injury, Connective_and_Soft_Tissue_Injury, Elbow_Injury, Finger_Injury, Foot_Injury, Hand_Injury, Injury, Knee_Injury, Leg_Injury, Ligament_Injury ...
+
+## joint stress
+  PACO  (  0): 
+  exmo  (  7): EXMO_0000119 [joint mobility exercise], EXMO_0000121 [hip joint exercise], EXMO_0000364 [acute ankle sprain], NCIT_C63507 [Joint Mobility], RO_0002163 [spatially disjoint from], RO_0002171 [mutually spatially disjoint with], RO_0004036 [nominally disjoint with]
+  OPE   ( 33): Acromioclavicular_Joint, Ankle_Joint, Atlanto-axial_Joint, Atlanto-occipital_Joint, Carpal_Joint, Carpometacarpal_Joint, Costochondral_Joint, Costovertebral_Joint, Cricoarytenoid_Joint, Cricothyroid_Joint, Elbow_Joint, Facet_Joint, Hip_Joint, Interphalangeal_Joint_of_the_Foot ...
+
+## substitute/alternative exercise
+  PACO  (  0): 
+  exmo  (  4): RO_0018037 [is substitutent group from], IAO_0000118 [alternative label], OBI_9991118 [IEDB alternative term], hasAlternativeId [has_alternative_id]
+  OPE   (  0): 
+
+## compound/multi-joint
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## isolation/single-joint
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## isometric
+  PACO  (  0): 
+  exmo  (  2): EXMO_0000153 [isometric strength], NCIT_C21057 [Isometric Exercise]
+  OPE   (  1): Isometric_Exercise [IsometricExercise]
+
+## movement pattern (push/pull/hinge/squat)
+  PACO  (  0): 
+  exmo  (  3): EXMO_0000116 [push-up test], EXMO_0000231 [pull-up bar], NCIT_C192423 [Squatting]
+  OPE   (  0): 
+
+## agonist/synergist/antagonist
+  PACO  (  0): 
+  exmo  (  4): RO_0002568 [has muscle antagonist], RO_0018027 [is agonist of], RO_0018028 [is inverse agonist of], RO_0018029 [is antagonist of]
+  OPE   (  0): 
+
+## set/repetition prescription
+  PACO  (  1): By_repetition
+  exmo  (  2): RO_0015004 [has marker gene combination], RO_0002617 [is representative IRI for equivalence se]
+  OPE   (  0): 
+
+## rest interval
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 
+
+## difficulty/experience level
+  PACO  (  0): 
+  exmo  (  1): RO_0002505 [has intermediate]
+  OPE   (  1): hasLearningDifficulty
+
+## equipment
+  PACO  (  2): Elastic_band, Exercise_equipment
+  exmo  (  5): EXMO_0000013 [exercise device], EXMO_0000221 [barbell], EXMO_0000225 [dumbbell], EXMO_0000228 [kettlebell], EXMO_0000232 [resistance cable]
+  OPE   ( 10): ConsumerEquipment, Equipment, MonitorEquipment, PersonalGearEquipment, RegulatedEquipment, StationaryMachineEquipment, WearablePersonalGearEquipment, WieldedPersonalGearEquipment, utilizesEquipment, requiresEquipment
+
+## time of day/temporal window
+  PACO  (  0): 
+  exmo  (  0): 
+  OPE   (  0): 

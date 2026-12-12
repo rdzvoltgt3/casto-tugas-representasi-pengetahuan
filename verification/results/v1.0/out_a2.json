@@ -1,0 +1,86 @@
+[
+ {
+  "id": "CTRL",
+  "desc": "kontrol positif: tanpa mutasi",
+  "expected_inconsistent": false,
+  "detected": false,
+  "pass_": true
+ },
+ {
+  "id": "NEG01",
+  "desc": "ExerciseType sekaligus MuscleGroup (AllDisjoint modul)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG02",
+  "desc": "Indoor sekaligus Outdoor",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG03",
+  "desc": "BarbellBackSquat (6.5 m2) dipaksa CompactSpaceExercise (<=2.5)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG04",
+  "desc": "PushUp diberi pola gerak kedua (Functional + AllDifferent)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG05",
+  "desc": "Kondisi normal (minum boleh) dipaksa DryFastingDaytimeContext",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG06",
+  "desc": "Kamar kos 2.5 m2 dipaksa SpaciousIndoorEnvironment (>6.0)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG07",
+  "desc": "Praktisi diberi 2 tingkat pengalaman (Functional + AllDifferent)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG08",
+  "desc": "Latihan isolasi dipaksa Compound (disjoint Compound/Isolation)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG09",
+  "desc": "Burpee (impact High) dipaksa MultiConstraintSafeExercise",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "NEG10",
+  "desc": "Konteks diberi 2 lingkungan spasial berbeda (Functional + AllDifferent)",
+  "expected_inconsistent": true,
+  "detected": true,
+  "pass_": true
+ },
+ {
+  "id": "LIM01",
+  "desc": "RPE bawaan 15 pada skala 1-10 (tidak ada facet range di OWL) -> tidak terdeteksi OWL, hanya SHACL",
+  "expected_inconsistent": false,
+  "detected": false,
+  "pass_": true
+ }
+]

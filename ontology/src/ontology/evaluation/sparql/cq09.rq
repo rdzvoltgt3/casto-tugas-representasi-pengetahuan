@@ -1,0 +1,18 @@
+# CQ09 [CQG3 — GAP CQ]: Latihan kekuatan yang kompatibel secara spasial, akustik, dan ketersediaan alat
+# pada kamar kos 3x3m (ruang efektif 2.5 m2, alat minimal) vs kamar kos sangat sempit (2.0 m2, tanpa alat beban).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?envLabel ?exerciseLabel ?equipLabel ?floorArea
+WHERE {
+  VALUES ?env { stco:Env_BoardingRoom_Minimal stco:Env_BoardingRoom_BodyweightOnly }
+  ?ex stco:isSpatiallyCompatibleWith ?env ;
+      rdfs:label ?exerciseLabel ;
+      stco:requiresPrimaryEquipment ?eq ;
+      stco:requiredFloorAreaSqm ?floorArea .
+  ?env rdfs:label ?envLabel .
+  ?eq rdfs:label ?equipLabel .
+  FILTER(LANG(?envLabel) = "en" && LANG(?exerciseLabel) = "en" && LANG(?equipLabel) = "en")
+}
+ORDER BY ?envLabel ?exerciseLabel

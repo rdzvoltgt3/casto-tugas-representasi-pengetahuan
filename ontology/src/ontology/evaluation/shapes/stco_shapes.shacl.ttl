@@ -1,0 +1,322 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix stco:  <https://purl.org/stco/ontology#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+
+# =============================================================================
+# STCO — SHACL Shapes Graph (Closed-World Data Quality & Recommender Contract)
+# =============================================================================
+# Purpose:
+#   While OWL 2 DL operates under the Open-World Assumption (OWA) for sound
+#   deductive reasoning, Stage 2 (Recommender System) requires strict closed-
+#   world completeness guarantees on every ABox entity (no missing dimensions,
+#   out-of-range RPE, missing muscle target, or missing equipment link).
+# =============================================================================
+
+stco:StrengthExerciseShape
+    a sh:NodeShape ;
+    # [PATCH v1.1] target ExerciseType (asserted type), not the defined class StrengthExercise:
+    # an exercise lacking hasIntendedOutcome was never classified and silently escaped every check,
+    # and on the raw (unreasoned) graph the shape had 0 focus nodes.
+    sh:targetClass stco:ExerciseType ;
+    sh:name "StrengthExercise Completeness Shape"@en ;
+    sh:property [
+        sh:path stco:hasIntendedOutcome ;
+        sh:class stco:StrengthTrainingOutcome ;
+        sh:minCount 1 ;
+        sh:message "Setiap ExerciseType wajib memiliki minimal 1 hasIntendedOutcome (StrengthTrainingOutcome) agar terklasifikasi StrengthExercise." ;
+    ] ;
+    sh:description "Menjamin setiap individu StrengthExercise memiliki seluruh atribut biomekanika, spasial, dan fisiologis yang dibutuhkan oleh sistem rekomendasi Tahap 2."@id ;
+
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki minimal satu rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki skos:prefLabel." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:minCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki schema:description." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasMovementPattern ;
+        sh:class stco:MovementPattern ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 MovementPattern." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasMuscleAction ;
+        sh:class stco:MuscleActionType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 MuscleActionType." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasMovementComplexity ;
+        sh:class stco:MovementComplexity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 MovementComplexity." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasModality ;
+        sh:class stco:ExerciseModality ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 ExerciseModality." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasDifficultyLevel ;
+        sh:class stco:DifficultyLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 DifficultyLevel." ;
+    ] ;
+    sh:property [
+        sh:path stco:requiresPrimaryEquipment ;
+        sh:class stco:ExerciseEquipment ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 requiresPrimaryEquipment." ;
+    ] ;
+    sh:property [
+        sh:path stco:targetsPrimaryMuscle ;
+        sh:class stco:MuscleGroup ;
+        sh:minCount 1 ;
+        sh:message "Setiap StrengthExercise wajib menargetkan minimal 1 otot primer (agonist)." ;
+    ] ;
+    sh:property [
+        sh:path stco:supportsTrainingGoal ;
+        sh:class stco:TrainingGoal ;
+        sh:minCount 1 ;
+        sh:message "Setiap StrengthExercise wajib mendukung minimal 1 TrainingGoal." ;
+    ] ;
+    sh:property [
+        sh:path stco:requiredFloorAreaSqm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0.0 ;
+        sh:maxInclusive 30.0 ;
+        sh:message "requiredFloorAreaSqm wajib bernilai numerik dalam rentang (0.0, 30.0] m2." ;
+    ] ;
+    sh:property [
+        sh:path stco:requiredCeilingClearanceM ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0.5 ;
+        sh:maxInclusive 5.0 ;
+        sh:message "requiredCeilingClearanceM wajib bernilai numerik dalam rentang (0.5, 5.0] m." ;
+    ] ;
+    sh:property [
+        sh:path stco:defaultRPE ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 10.0 ;
+        sh:message "defaultRPE wajib berada pada skala Borg CR-10 [1.0, 10.0]." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasNoiseLevel ;
+        sh:class stco:SeverityOrIntensityLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 hasNoiseLevel." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasImpactLevel ;
+        sh:class stco:SeverityOrIntensityLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 hasImpactLevel." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasMetabolicDemand ;
+        sh:class stco:SeverityOrIntensityLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 hasMetabolicDemand." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasHydrationRisk ;
+        sh:class stco:SeverityOrIntensityLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap StrengthExercise wajib memiliki tepat 1 hasHydrationRisk." ;
+    ] .
+
+
+stco:SpatialEnvironmentContextShape
+    a sh:NodeShape ;
+    sh:targetClass stco:SpatialEnvironmentContext ;
+    sh:name "SpatialEnvironmentContext Completeness Shape"@en ;
+
+    sh:property [
+        sh:path stco:usableFloorAreaSqm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0.0 ;
+        sh:message "usableFloorAreaSqm wajib > 0.0 m2." ;
+    ] ;
+    sh:property [
+        sh:path stco:ceilingHeightM ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 1.0 ;
+        sh:message "ceilingHeightM wajib > 1.0 m." ;
+    ] ;
+    sh:property [
+        sh:path stco:maxAllowedNoiseRank ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 3 ;
+        sh:message "maxAllowedNoiseRank wajib integer dalam rentang [1, 3]." ;
+    ] ;
+    sh:property [
+        sh:path stco:maxAllowedImpactRank ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 3 ;
+        sh:message "maxAllowedImpactRank wajib integer dalam rentang [1, 3]." ;
+    ] .
+
+
+stco:PhysiologicalTemporalContextShape
+    a sh:NodeShape ;
+    sh:targetClass stco:PhysiologicalTemporalContext ;
+    sh:name "PhysiologicalTemporalContext Completeness Shape"@en ;
+
+    sh:property [
+        sh:path stco:isFastingState ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "isFastingState wajib boolean." ;
+    ] ;
+    sh:property [
+        sh:path stco:allowsFluidIntake ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean ;
+        sh:message "allowsFluidIntake wajib boolean." ;
+    ] ;
+    sh:property [
+        sh:path stco:recommendedMaxRPE ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 10.0 ;
+        sh:message "recommendedMaxRPE wajib dalam rentang [1.0, 10.0]." ;
+    ] ;
+    sh:property [
+        sh:path stco:maxAllowedHydrationRiskRank ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 3 ;
+        sh:message "maxAllowedHydrationRiskRank wajib integer dalam rentang [1, 3]." ;
+    ] .
+
+
+stco:TrainingContextShape
+    a sh:NodeShape ;
+    sh:targetClass stco:TrainingContext ;
+    sh:name "Composite TrainingContext Completeness Shape"@en ;
+
+    sh:property [
+        sh:path stco:hasSpatialContext ;
+        sh:class stco:SpatialEnvironmentContext ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap TrainingContext wajib memiliki tepat 1 hasSpatialContext." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasPhysiologicalContext ;
+        sh:class stco:PhysiologicalTemporalContext ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap TrainingContext wajib memiliki tepat 1 hasPhysiologicalContext." ;
+    ] .
+
+
+stco:PractitionerShape
+    a sh:NodeShape ;
+    sh:targetClass stco:Practitioner ;
+    sh:name "Practitioner Profile Completeness Shape"@en ;
+
+    sh:property [
+        sh:path stco:hasExperienceLevel ;
+        sh:class stco:DifficultyLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap Practitioner wajib memiliki tepat 1 hasExperienceLevel." ;
+    ] ;
+    sh:property [
+        sh:path stco:hasTrainingGoal ;
+        sh:class stco:TrainingGoal ;
+        sh:minCount 1 ;
+        sh:message "Setiap Practitioner wajib memiliki minimal 1 hasTrainingGoal." ;
+    ] ;
+    sh:property [
+        sh:path stco:operatesInContext ;
+        sh:class stco:TrainingContext ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap Practitioner wajib memiliki tepat 1 operatesInContext." ;
+    ] .
+
+
+stco:ExercisePrescriptionShape
+    a sh:NodeShape ;
+    sh:targetClass stco:ExercisePrescription ;
+    sh:name "FITT-VP ExercisePrescription Completeness Shape"@en ;
+
+    sh:property [
+        sh:path stco:prescribesExerciseType ;
+        sh:class stco:ExerciseType ;  # [PATCH v1.1] asserted type; meaningful on raw graph
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Setiap ExercisePrescription wajib merujuk tepat 1 StrengthExercise." ;
+    ] ;
+    sh:property [
+        sh:path stco:prescribedSets ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 12 ;
+        sh:message "prescribedSets wajib berada dalam [1, 12]." ;
+    ] ;
+    sh:property [
+        sh:path stco:prescribedRepsMin ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:lessThanOrEquals stco:prescribedRepsMax ;  # [PATCH v1.1]
+        sh:message "prescribedRepsMin wajib >= 1 dan <= prescribedRepsMax." ;
+    ] ;
+    sh:property [
+        sh:path stco:prescribedTargetRPE ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 10.0 ;
+        sh:message "prescribedTargetRPE wajib berada dalam [1.0, 10.0]." ;
+    ] ;
+    sh:property [
+        sh:path stco:prescribedRestSec ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 15 ;
+        sh:maxInclusive 600 ;
+        sh:message "prescribedRestSec wajib berada dalam [15, 600] detik." ;
+    ] .

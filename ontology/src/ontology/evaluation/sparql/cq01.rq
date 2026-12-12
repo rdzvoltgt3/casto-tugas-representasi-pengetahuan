@@ -1,0 +1,21 @@
+# CQ01 [CQG1 — Normal]: Latihan kekuatan yang menargetkan otot primer tertentu (Pectoralis Major)
+# beserta otot sinergis dan pola geraknya.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?patternLabel (GROUP_CONCAT(DISTINCT ?synLabel; SEPARATOR=", ") AS ?synergists)
+WHERE {
+  ?ex a stco:StrengthExercise ;
+      rdfs:label ?exerciseLabel ;
+      stco:targetsPrimaryMuscle stco:Muscle_PectoralisMajor ;
+      stco:hasMovementPattern ?pat .
+  ?pat rdfs:label ?patternLabel .
+  OPTIONAL {
+    ?ex stco:targetsSynergistMuscle ?syn .
+    ?syn rdfs:label ?synLabel .
+    FILTER(LANG(?synLabel) = "en")
+  }
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?patternLabel) = "en")
+}
+GROUP BY ?exerciseLabel ?patternLabel
+ORDER BY ?exerciseLabel

@@ -1,0 +1,21 @@
+# CQ16 [CQG5 — GAP CQ]: Irisan kendala ganda (Dual Constraint): latihan kekuatan yang secara simultan
+# terklasifikasi sebagai MultiConstraintSafeExercise DAN layak (isSuitableForContext) pada konteks gabungan
+# kamar kos 3x3m di siang hari bulan Ramadan.
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?patternLabel ?equipLabel ?floorArea ?rpe
+WHERE {
+  ?ex a stco:MultiConstraintSafeExercise ;
+      stco:isSuitableForContext stco:Ctx_BoardingRoom_RamadanMidday ;
+      rdfs:label ?exerciseLabel ;
+      stco:hasMovementPattern ?pat ;
+      stco:requiresPrimaryEquipment ?eq ;
+      stco:requiredFloorAreaSqm ?floorArea ;
+      stco:defaultRPE ?rpe .
+  ?pat rdfs:label ?patternLabel .
+  ?eq rdfs:label ?equipLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?patternLabel) = "en" && LANG(?equipLabel) = "en")
+}
+ORDER BY ?patternLabel ?exerciseLabel

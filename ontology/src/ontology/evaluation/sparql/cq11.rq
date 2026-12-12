@@ -1,0 +1,18 @@
+# CQ11 [CQG3 — GAP CQ]: Latihan kekuatan yang secara deduktif terdeteksi TIDAK kompatibel secara spasial
+# dengan kamar kos 3x3m (SWRL R6a kelebihan luas lantai atau R6b kelebihan benturan/kebisingan).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?floorArea ?impactLabel ?noiseLabel
+WHERE {
+  ?ex stco:isSpatiallyIncompatibleWith stco:Env_BoardingRoom_Minimal ;
+      rdfs:label ?exerciseLabel ;
+      stco:requiredFloorAreaSqm ?floorArea ;
+      stco:hasImpactLevel ?il ;
+      stco:hasNoiseLevel ?nl .
+  ?il rdfs:label ?impactLabel .
+  ?nl rdfs:label ?noiseLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?impactLabel) = "en" && LANG(?noiseLabel) = "en")
+}
+ORDER BY DESC(?floorArea) ?exerciseLabel

@@ -1,0 +1,19 @@
+# CQ12 [CQG4 — GAP CQ]: Latihan kekuatan yang aman secara fisiologis (FastingFriendlyExercise & SWRL R7)
+# pada konteks puasa kering siang hari bulan Ramadan (tengah hari, batas RPE <= 6.5, risiko dehidrasi rendah).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?exerciseLabel ?rpe ?metabLabel ?hydLabel
+WHERE {
+  ?ex a stco:FastingFriendlyExercise ;
+      stco:isPhysiologicallyCompatibleWith stco:Phys_RamadanDaytime_Midday ;
+      rdfs:label ?exerciseLabel ;
+      stco:defaultRPE ?rpe ;
+      stco:hasMetabolicDemand ?md ;
+      stco:hasHydrationRisk ?hr .
+  ?md rdfs:label ?metabLabel .
+  ?hr rdfs:label ?hydLabel .
+  FILTER(LANG(?exerciseLabel) = "en" && LANG(?metabLabel) = "en" && LANG(?hydLabel) = "en")
+}
+ORDER BY ?rpe ?exerciseLabel

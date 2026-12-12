@@ -1,0 +1,21 @@
+# CQ10 [CQG3 — GAP CQ]: Substitusi kontekstual otomatis (SWRL R11) ketika latihan gym standar
+# (Barbell Back Squat, Barbell Bench Press, Conventional Barbell Deadlift, Standing Barbell OHP, Barbell Row)
+# tidak kompatibel secara spasial dengan kamar kos, tetap mempertahankan pola gerak dan otot primer sama.
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?incompatibleLabel ?patternLabel ?substituteLabel ?subEquipLabel
+WHERE {
+  ?ex1 stco:isSpatiallyIncompatibleWith stco:Env_BoardingRoom_Minimal ;
+       stco:hasContextualSubstitute ?ex2 ;
+       rdfs:label ?incompatibleLabel ;
+       stco:hasMovementPattern ?pat .
+  ?ex2 stco:isSuitableForContext stco:Ctx_BoardingRoom_RamadanMidday ;
+       rdfs:label ?substituteLabel ;
+       stco:requiresPrimaryEquipment ?eq2 .
+  ?pat rdfs:label ?patternLabel .
+  ?eq2 rdfs:label ?subEquipLabel .
+  FILTER(LANG(?incompatibleLabel) = "en" && LANG(?patternLabel) = "en" && LANG(?substituteLabel) = "en" && LANG(?subEquipLabel) = "en")
+}
+ORDER BY ?incompatibleLabel ?substituteLabel

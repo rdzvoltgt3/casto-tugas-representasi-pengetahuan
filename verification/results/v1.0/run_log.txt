@@ -1,0 +1,250 @@
+
+===== A12 format: RDF/XML parse + isomorphism with .ttl
+stco: owl_triples=4092 ttl_triples=4092 isomorphic=True
+stco-with-rules: owl_triples=5045 ttl_triples=5046 isomorphic=False only_in_owl=0 only_in_ttl=1
+Traceback (most recent call last):
+  File "/home/claude/work/pkg/CASTO-Tahap2/verification/a12_format.py", line 11, in <module>
+    go = Graph().parse(art / f"{stem}.owl", format="xml")
+  File "/home/claude/venv/lib/python3.13/site-packages/rdflib/graph.py", line 1660, in parse
+    parser.parse(source, self, **args)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/rdflib/plugins/parsers/rdfxml.py", line 656, in parse
+    self._parser.parse(source)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/xml/sax/expatreader.py", line 105, in parse
+    xmlreader.IncrementalParser.parse(self, source)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/xml/sax/xmlreader.py", line 124, in parse
+    self.feed(buffer)
+    ~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/xml/sax/expatreader.py", line 211, in feed
+    self._parser.Parse(data, isFinal)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "./Modules/pyexpat.c", line 486, in StartElement
+  File "/usr/local/lib/python3.13/xml/sax/expatreader.py", line 377, in start_element_ns
+    self._cont_handler.startElementNS(pair, None,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+                                      AttributesNSImpl(newattrs, qnames))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/rdflib/plugins/parsers/rdfxml.py", line 208, in startElementNS
+    current.start(name, qname, attrs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/rdflib/plugins/parsers/rdfxml.py", line 451, in property_element_start
+    self.error("rdf:nodeID value is not a valid NCName: %s" % nodeID)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/rdflib/plugins/parsers/rdfxml.py", line 239, in error
+    raise ParserError(info + message)
+rdflib.exceptions.ParserError: file:///home/claude/work/CASTO-orig/src/ontology/artifacts/stco-inferred.owl:102:4: rdf:nodeID value is not a valid NCName: 85
+
+===== A1a OWL 2 DL profile (OWL API / ROBOT)
+stco.owl: OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present: (941 violations)
+stco-with-rules.owl: OWL 2 DL Profile Report: Ontology and imports closure NOT in profile. The following violations are present: (941 violations)
+stco-inferred.owl: OWL 2 DL Profile Report: [Ontology and imports closure in profile] (0 violations)
+
+===== A1b HermiT via OWL API (same reasoner stack as Protege), 2 runs
+exit=0 wall=3.174332188s unsatisfiable=0
+exit=0 wall=2.817026706s unsatisfiable=0
+
+===== A1c HermiT (stco.owl) + Pellet with SWRL (stco-with-rules.owl) via owlready2, on the FILES
+hermit_core {'file': 'stco.owl', 'consistent': True, 'unsatisfiable': [], 'seconds': 2.25, 'swrl_rules_loaded': 0}
+  counts: {'StrengthExercise': 30, 'BodyweightStrengthExercise': 10, 'WeightedStrengthExercise': 20, 'CompoundStrengthExercise': 28, 'IsolationStrengthExercise': 2, 'IsotonicStrengthExercise': 27, 'IsometricStrengthExercise': 3, 'CompactSpaceExercise': 19, 'HighImpactOrNoisyExercise': 4, 'FastingFriendlyExercise': 19, 'HighHydrationRiskExercise': 6, 'MultiConstraintSafeExercise': 18, 'ConstrainedIndoorEnvironment': 3, 'SpaciousIndoorEnvironment': 2, 'FedPhysiologicalContext': 2, 'FastingPhysiologicalContext': 3, 'DryFastingDaytimeContext': 2, 'HydratedFastingContext': 1, 'HighSpatialConstraintContext': 4, 'HighPhysiologicalConstraintContext': 2, 'DualConstraintTrainingContext': 2}
+pellet_rules {'file': 'stco-with-rules.owl', 'consistent': True, 'unsatisfiable': [], 'seconds': 20.59, 'swrl_rules_loaded': 20}
+  counts: {'StrengthExercise': 30, 'BodyweightStrengthExercise': 10, 'WeightedStrengthExercise': 20, 'CompoundStrengthExercise': 28, 'IsolationStrengthExercise': 2, 'IsotonicStrengthExercise': 27, 'IsometricStrengthExercise': 3, 'CompactSpaceExercise': 19, 'HighImpactOrNoisyExercise': 4, 'FastingFriendlyExercise': 19, 'HighHydrationRiskExercise': 6, 'MultiConstraintSafeExercise': 18, 'ConstrainedIndoorEnvironment': 3, 'SpaciousIndoorEnvironment': 2, 'FedPhysiologicalContext': 2, 'FastingPhysiologicalContext': 3, 'DryFastingDaytimeContext': 2, 'HydratedFastingContext': 1, 'HighSpatialConstraintContext': 4, 'HighPhysiologicalConstraintContext': 2, 'DualConstraintTrainingContext': 2}
+
+===== A2 negative tests (injected contradictions)
+CTRL: expected=CONSISTENT got=CONSISTENT -> PASS | kontrol positif: tanpa mutasi
+NEG01: expected=INCONSISTENT got=INCONSISTENT -> PASS | ExerciseType sekaligus MuscleGroup (AllDisjoint modul)
+NEG02: expected=INCONSISTENT got=INCONSISTENT -> PASS | Indoor sekaligus Outdoor
+NEG03: expected=INCONSISTENT got=INCONSISTENT -> PASS | BarbellBackSquat (6.5 m2) dipaksa CompactSpaceExercise (<=2.5)
+NEG04: expected=INCONSISTENT got=INCONSISTENT -> PASS | PushUp diberi pola gerak kedua (Functional + AllDifferent)
+NEG05: expected=INCONSISTENT got=INCONSISTENT -> PASS | Kondisi normal (minum boleh) dipaksa DryFastingDaytimeContext
+NEG06: expected=INCONSISTENT got=INCONSISTENT -> PASS | Kamar kos 2.5 m2 dipaksa SpaciousIndoorEnvironment (>6.0)
+NEG07: expected=INCONSISTENT got=INCONSISTENT -> PASS | Praktisi diberi 2 tingkat pengalaman (Functional + AllDifferent)
+NEG08: expected=INCONSISTENT got=INCONSISTENT -> PASS | Latihan isolasi dipaksa Compound (disjoint Compound/Isolation)
+NEG09: expected=INCONSISTENT got=INCONSISTENT -> PASS | Burpee (impact High) dipaksa MultiConstraintSafeExercise
+NEG10: expected=INCONSISTENT got=INCONSISTENT -> PASS | Konteks diberi 2 lingkungan spasial berbeda (Functional + AllDifferent)
+LIM01: expected=CONSISTENT got=CONSISTENT -> PASS | RPE bawaan 15 pada skala 1-10 (tidak ada facet range di OWL) -> tidak terdeteksi OWL, hanya SHACL
+ALL PASS: True
+
+===== A3 SHACL raw vs inferred + negative SHACL
+raw_stco.ttl {'conforms': False, 'violations': 7, 'focus_nodes': {'StrengthExerciseShape': 0, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+inferred_stco-inferred.ttl {'conforms': True, 'violations': 0, 'focus_nodes': {'StrengthExerciseShape': 30, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+neg1_ExerciseType_RPE15_noDims {'conforms': True, 'violations': 0, 'focus_nodes': {'StrengthExerciseShape': 30, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+neg2_StrengthExercise_RPE15 {'conforms': False, 'violations': 18, 'focus_nodes': {'StrengthExerciseShape': 31, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+neg3_repsMin_gt_repsMax {'conforms': True, 'violations': 0, 'focus_nodes': {'StrengthExerciseShape': 30, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+neg4_floorArea_string {'conforms': False, 'violations': 1, 'focus_nodes': {'StrengthExerciseShape': 30, 'SpatialEnvironmentContextShape': 6, 'PhysiologicalTemporalContextShape': 5, 'TrainingContextShape': 5, 'PractitionerShape': 4, 'ExercisePrescriptionShape': 7}}
+
+===== A4 structure / OD101 checks
+classes=59 defined=21 primitive=38 objprops=54 dataprops=25 named_individuals=146
+AllDisjointClasses: 7  AllDifferent: 17  disjointWith pairs: 9
+inverseOf axioms: 18  propertyChainAxiom: 3
+Ontology IRI(s): ['https://purl.org/stco/ontology'] versionIRI: ['https://purl.org/stco/ontology/1.0.0']
+
+OD101 single-subclass check (class with exactly 1 direct asserted subclass):
+   ExerciseType -> ['StrengthExercise']
+   HealthOutcome -> ['StrengthTrainingOutcome']
+
+roots: ['AnatomicalStructure', 'BiomechanicalAttribute', 'ExerciseEquipment', 'ExerciseType', 'PractitionerEntity', 'TrainingContextEntity', 'TrainingProgramEntity']  max depth: 3
+asserted individuals per class: {'AdaptationStrategy': 6, 'AnatomicalJoint': 7, 'BarbellSystemEquipment': 3, 'BodyRegion': 3, 'BodyweightSupportGear': 3, 'CompactFreeWeight': 2, 'DifficultyLevel': 3, 'ElasticResistanceEquipment': 1, 'ExerciseModality': 5, 'ExercisePrescription': 7, 'ExerciseType': 30, 'IndoorEnvironment': 5, 'InjuryCondition': 4, 'MovementComplexity': 2, 'MovementPattern': 10, 'MuscleActionType': 3, 'MuscleGroup': 18, 'NoEquipment': 1, 'OutdoorEnvironment': 1, 'PhysiologicalTemporalContext': 5, 'Practitioner': 4, 'SeverityOrIntensityLevel': 3, 'StationaryMachineEquipment': 2, 'StrengthTrainingOutcome': 4, 'TrainingContext': 5, 'TrainingGoal': 5, 'TrainingProgram': 2, 'TrainingSession': 2}
+annotation languages on classes/props: {'label': ['en', 'id'], 'comment': ['id']}
+classes without English definition/comment: 59 of 59
+
+properties with multiple domains/ranges: []
+
+===== A5 independent answer key vs Pellet and vs CQ SPARQL
+PELLET vs INDEPENDENT KEY identical: True
+  isSpatiallyIncompatibleWith              key=  35 pellet=  35
+  satisfiesSpatialDimensionsOf             key= 149 pellet= 149
+  satisfiesAcousticImpactOf                key= 149 pellet= 149
+  satisfiesEquipmentOf                     key= 117 pellet= 117
+  isPhysiologicallyCompatibleWith          key= 120 pellet= 120
+  isPhysiologicallyContraindicatedIn       key=  22 pellet=  22
+  isSpatiallyCompatibleWith                key= 108 pellet= 108
+  isSuitableForContext                     key=  94 pellet=  94
+  recommendsAdaptation                     key=  12 pellet=  12
+  hasContextualSubstitute                  key=  17 pellet=  17
+  isContraindicatedForPractitioner         key=  13 pellet=  13
+  isSkillAppropriateFor                    key=  94 pellet=  94
+  isCandidateExerciseFor                   key=  62 pellet=  62
+  targetsBodyRegion                        key=  31 pellet=  31
+  hasContraindicatedExercise_chain         key=  13 pellet=  13
+
+GAPS:
+  spatial_undecided: 37 [('Ex_BarbellBackSquat', 'Env_HomeGymGarage'), ('Ex_BarbellBackSquat', 'Env_OutdoorCalisthenicsPark'), ('Ex_BarbellBenchPress', 'Env_OutdoorCalisthenicsPark'), ('Ex_BarbellBentOverRow', 'Env_HomeGymGarage'), ('Ex_BarbellBentOverRow', 'Env_OutdoorCalisthenicsPark'), ('Ex_BulgarianSplitSquat', 'Env_HotelRoom_Travel'), ('Ex_BulgarianSplitSquat', 'Env_OutdoorCalisthenicsPark'), ('Ex_ConventionalBarbellDeadlift', 'Env_OutdoorCalisthenicsPark'), ('Ex_DoorframePullUp', 'Env_BoardingRoom_BodyweightOnly'), ('Ex_DoorframePullUp', 'Env_BoardingRoom_Minimal'), ('Ex_DoorframePullUp', 'Env_HotelRoom_Travel'), ('Ex_DumbbellFloorPress', 'Env_BoardingRoom_BodyweightOnly')]
+  phys_undecided: 8 [('Ex_BarbellBackSquat', 'Phys_IntermittentFastingHydrated'), ('Ex_ConventionalBarbellDeadlift', 'Phys_IntermittentFastingHydrated'), ('Ex_HighIntensityBurpee', 'Phys_IntermittentFastingHydrated'), ('Ex_HighIntensityBurpee', 'Phys_RamadanPostIftar_Evening'), ('Ex_JumpSquat', 'Phys_IntermittentFastingHydrated'), ('Ex_LatPulldownMachine', 'Phys_RamadanDaytime_Midday'), ('Ex_PikePushUp', 'Phys_RamadanDaytime_Midday'), ('Ex_PlyometricBoxJump', 'Phys_IntermittentFastingHydrated')]
+  candidate_but_contraindicated: 3 [('Ex_BodyweightSquat', 'Practitioner_Rina_GymKneeInjury'), ('Ex_DumbbellGobletSquat', 'Practitioner_Rina_GymKneeInjury'), ('Ex_IsometricWallSit', 'Practitioner_Rina_GymKneeInjury')]
+  fastingfriendly_but_not_phys_compatible_midday: 2 ['Ex_LatPulldownMachine', 'Ex_PikePushUp']
+  context_hours_window_unhandled_(1.5,3]: 0 []
+  weighted_but_bodyweight_modality: 3 ['Ex_BulgarianSplitSquat', 'Ex_DoorframePullUp', 'Ex_InclinePushUp']
+  noise_only_violations_not_flagged: 0 []
+  ceiling_only_violations_not_flagged: 0 []
+  equipment_only_violations_not_flagged: 37 [('Ex_BarbellBackSquat', 'Env_HomeGymGarage'), ('Ex_BarbellBackSquat', 'Env_OutdoorCalisthenicsPark'), ('Ex_BarbellBenchPress', 'Env_OutdoorCalisthenicsPark'), ('Ex_BarbellBentOverRow', 'Env_HomeGymGarage'), ('Ex_BarbellBentOverRow', 'Env_OutdoorCalisthenicsPark'), ('Ex_BulgarianSplitSquat', 'Env_HotelRoom_Travel'), ('Ex_BulgarianSplitSquat', 'Env_OutdoorCalisthenicsPark'), ('Ex_ConventionalBarbellDeadlift', 'Env_OutdoorCalisthenicsPark'), ('Ex_DoorframePullUp', 'Env_BoardingRoom_BodyweightOnly'), ('Ex_DoorframePullUp', 'Env_BoardingRoom_Minimal'), ('Ex_DoorframePullUp', 'Env_HotelRoom_Travel'), ('Ex_DumbbellFloorPress', 'Env_BoardingRoom_BodyweightOnly')]
+
+CQ COMPARISON (SPARQL on stco-inferred.ttl vs independent key):
+  CQ01: match=True key=6 sparql=6 missing=[] extra=[]
+  CQ02: match=True key=33 sparql=33 missing=[] extra=[]
+  CQ03: match=True key=31 sparql=31 missing=[] extra=[]
+  CQ04: match=True key=7 sparql=7 missing=[] extra=[]
+  CQ05: match=True key=4 sparql=4 missing=[] extra=[]
+  CQ06: match=True key=13 sparql=13 missing=[] extra=[]
+  CQ07: match=True key=14 sparql=14 missing=[] extra=[]
+  CQ08: match=True key=19 sparql=19 missing=[] extra=[]
+  CQ09: match=True key=28 sparql=28 missing=[] extra=[]
+  CQ10: match=True key=16 sparql=16 missing=[] extra=[]
+  CQ11: match=True key=10 sparql=10 missing=[] extra=[]
+  CQ12: match=True key=17 sparql=17 missing=[] extra=[]
+  CQ13: match=True key=11 sparql=11 missing=[] extra=[]
+  CQ14: match=True key=10 sparql=10 missing=[] extra=[]
+  CQ15: match=True key=2 sparql=2 missing=[] extra=[]
+  CQ16: match=True key=17 sparql=17 missing=[] extra=[]
+  CQ17: match=True key=16 sparql=16 missing=[] extra=[]
+
+===== A6 reference-ontology keyword evidence (needs ../refs/*.ttl produced by ROBOT from docs/04-references)
+PACO triples 2387 {'class': 224, 'objprop': 20, 'dataprop': 1, 'individual': 59, 'annprop': 4}
+exmo triples 15758 {'class': 449, 'objprop': 657, 'dataprop': 1, 'individual': 35, 'annprop': 199}
+OPE triples 4010 {'class': 633, 'objprop': 18, 'dataprop': 9, 'annprop': 3}
+keyword evidence -> a6_search.txt
+
+===== A7 external mapping IRIs
+closeMatch | HealthOutcome | Health Outcome | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#HealthOutcome | FOUND in OPE (class) | label=HealthOutcome | 
+closeMatch | PortableEquipment | Portable Equipment | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#PersonalGearEquipment | FOUND in OPE (class) | label=PersonalGearEquipment | 
+closeMatch | HeavyOrStationaryEquipment | Heavy or Stationary Equipment | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#StationaryMachineEquipment | FOUND in OPE (class) | label=StationaryMachineEquipment | 
+closeMatch | StrengthTrainingOutcome | Strength Training Outcome | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#StrengthFitnessHealthOutcome | FOUND in OPE (class) | label=StrengthFitnessHealthOutcome | 
+closeMatch | Outcome_IncreasedMuscleStrength | Increased Muscle Strength | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#StrengthFitnessHealthOutcome | FOUND in OPE (class) | label=StrengthFitnessHealthOutcome | 
+closeMatch | ElasticResistanceEquipment | Elastic Resistance Equipment | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Elastic_band | FOUND in PACO (class) |  | 
+closeMatch | Equip_ResistanceBand | Resistance Band | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Elastic_band | FOUND in PACO (class) |  | 
+closeMatch | HealthOutcome | Health Outcome | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Exercise_effect | FOUND in PACO (class) |  | 
+closeMatch | ExerciseEquipment | Exercise Equipment | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Exercise_equipment | FOUND in PACO (class) |  | 
+closeMatch | CompactFreeWeight | Compact Free Weight | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Free_weights | FOUND in PACO (class) |  | 
+exactMatch | Outcome_IncreasedBoneDensity | Increased Bone Strength | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Increased_bone_strength | FOUND in PACO (class) |  | 
+exactMatch | Outcome_IncreasedMuscleStrength | Increased Muscle Strength | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Increased_muscle_strength | FOUND in PACO (class) |  | 
+closeMatch | IndoorEnvironment | Indoor Environment | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Indoor | FOUND in PACO (class) |  | 
+closeMatch | SeverityOrIntensityLevel | Severity or Intensity Level | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Intensity | FOUND in PACO (class) |  | 
+closeMatch | SpatialEnvironmentContext | Spatial Environment Context | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Location | FOUND in PACO (class) |  | 
+closeMatch | BiomechanicalAttribute | Biomechanical & Qualitative Attribute | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Modifier | FOUND in PACO (class) |  | 
+closeMatch | OutdoorEnvironment | Outdoor Environment | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Outdoor | FOUND in PACO (class) |  | 
+closeMatch | Ex_DoorframePullUp | Doorframe Pull-Up | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Pull_up | FOUND in PACO (class) |  | 
+closeMatch | Ex_StandardPushUp | Standard Push-Up | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Push_up | FOUND in PACO (class) |  | 
+closeMatch | StrengthExercise | Strength Exercise | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Strength_exercise | FOUND in PACO (class) |  | comment=Exercises that help your muscles and bone stronger (https://go4life.nia.nih.gov/4-types-of-exercise/).
+closeMatch | StationaryMachineEquipment | Stationary Machine Equipment | http://www.semanticweb.org/hyk038/ontologies/2018/7/untitled-ontology-17#Weight_machine | FOUND in PACO (class) |  | 
+closeMatch | ExerciseEquipment | Exercise Equipment | http://purl.obolibrary.org/obo/EXMO_0000013 | FOUND in exmo (class) | label=exercise equipment | IAO_0000115=equipment used in exercise
+closeMatch | TrainingProgramEntity | Training Program & Prescription Entity | http://purl.obolibrary.org/obo/EXMO_0000015 | FOUND in exmo (class) | label=exercise prescription | IAO_0000115=Exercise prescription commonly refers to the specific plan of fitness-related activities that are 
+closeMatch | ExercisePrescription | Exercise Prescription | http://purl.obolibrary.org/obo/EXMO_0000015 | FOUND in exmo (class) | label=exercise prescription | IAO_0000115=Exercise prescription commonly refers to the specific plan of fitness-related activities that are 
+closeMatch | ExerciseType | Exercise Type | http://purl.obolibrary.org/obo/EXMO_0000017 | FOUND in exmo (class) | label=type of exercise | IAO_0000115=what is the mode of exercise
+closeMatch | Outcome_IncreasedMuscleStrength | Increased Muscle Strength | http://purl.obolibrary.org/obo/EXMO_0000088 | FOUND in exmo (class) | label=muscle strength | IAO_0000115=The amount of force generated by MUSCLE CONTRACTION. Muscle strength can be measured during isomet
+closeMatch | ConstrainedIndoorEnvironment | Constrained Indoor Environment | http://purl.obolibrary.org/obo/EXMO_0000091 | FOUND in exmo (class) | label=home exercise | IAO_0000115=Home exercise refers to physical activity performed within one’s residence or personal space, desi
+closeMatch | MuscleAction_Isometric | Isometric Contraction | http://purl.obolibrary.org/obo/EXMO_0000153 | FOUND in exmo (class) | label=isometric strength | IAO_0000115=Isometric strength is defined as the capacity to produce force or torque with a voluntary isometri
+closeMatch | BodyweightStrengthExercise | Bodyweight Strength Exercise | http://purl.obolibrary.org/obo/EXMO_0000207 | FOUND in exmo (class) | label=bodyweight exercise | IAO_0000115=Bodyweight exercises (also called bodyweight workouts) are strength-training exercises that use an
+closeMatch | Modality_Bodyweight | Bodyweight Modality | http://purl.obolibrary.org/obo/EXMO_0000207 | FOUND in exmo (class) | label=bodyweight exercise | IAO_0000115=Bodyweight exercises (also called bodyweight workouts) are strength-training exercises that use an
+closeMatch | Equip_BarbellAndRack | Barbell & Squat Rack | http://purl.obolibrary.org/obo/EXMO_0000221 | FOUND in exmo (class) | label=barbell | IAO_0000115=A barbell is a piece of exercise equipment used in weight training, bodybuilding, weightlifting an
+closeMatch | Equip_FlatWeightBench | Flat Weight Bench & Barbell | http://purl.obolibrary.org/obo/EXMO_0000222 | FOUND in exmo (class) | label=bench | IAO_0000115=Weight training benches may be of various designs: fixed horizontal, fixed inclined, fixed in a fo
+closeMatch | Equip_AdjustableDumbbell | Adjustable Dumbbell | http://purl.obolibrary.org/obo/EXMO_0000225 | FOUND in exmo (class) | label=dumbbell | IAO_0000115=The dumbbell, a type of free weight, is a piece of equipment used in weight training. It can be us
+exactMatch | Equip_Kettlebell | Kettlebell | http://purl.obolibrary.org/obo/EXMO_0000228 | FOUND in exmo (class) | label=kettlebell | IAO_0000115=The kettlebell is a cast iron or cast steel ball with a handle attached to the top (resembling a c
+closeMatch | Equip_DoorframePullUpBar | Doorframe Pull-Up Bar | http://purl.obolibrary.org/obo/EXMO_0000231 | FOUND in exmo (class) | label=pull-up bar | IAO_0000115=A pull-up bar is a horizontal bar, typically made of metal or durable material, fixed securely bet
+exactMatch | Equip_ResistanceBand | Resistance Band | http://purl.obolibrary.org/obo/EXMO_0000232 | FOUND in exmo (class) | label=resistance band | IAO_0000115=A resistance band is an elastic band used for strength training. They are also commonly used in ph
+closeMatch | Equip_CableMachine | Cable Pulley / Lat Pulldown Machine | http://purl.obolibrary.org/obo/EXMO_0000235 | FOUND in exmo (class) | label=weight machine | IAO_0000115=A weight machine is an exercise machine used for weight training that uses gravity as the primary 
+closeMatch | Equip_LegPressMachine | Leg Press Machine | http://purl.obolibrary.org/obo/EXMO_0000235 | FOUND in exmo (class) | label=weight machine | IAO_0000115=A weight machine is an exercise machine used for weight training that uses gravity as the primary 
+closeMatch | Injury_ShoulderImpingement | Shoulder Impingement Syndrome | http://purl.obolibrary.org/obo/EXMO_0000361 | FOUND in exmo (class) | label=rotator cuff injury | IAO_0000115=Injuries to the ROTATOR CUFF of the shoulder joint.
+exactMatch | Injury_LowerBackLumbarStrain | Lumbar Lower Back Strain | http://purl.obolibrary.org/obo/EXMO_0000365 | FOUND in exmo (class) | label=acute lumbar muscle sprain | 
+closeMatch | TrainingProgram | Training Program | http://purl.obolibrary.org/obo/EXMO_0000379 | FOUND in exmo (class) | label=exercise plan | IAO_0000115=A structured and personalized schedule outlining specific physical activities, routines, and goals
+closeMatch | Outcome_IncreasedBoneDensity | Increased Bone Strength | http://purl.obolibrary.org/obo/EXMO_0000384 | FOUND in exmo (class) | label=bone-strengthening activity | IAO_0000115=Physical activity primarily designed to increase the strength of specific sites in bones that make
+closeMatch | StrengthExercise | Strength Exercise | http://purl.obolibrary.org/obo/EXMO_0000396 | FOUND in exmo (class) | label=muscle-strengthening activity | IAO_0000115=Physical activity and exercise that increase skeletal muscle strength, power, endurance, and mass 
+exactMatch | Outcome_MuscleHypertrophy | Muscle Hypertrophy | http://purl.obolibrary.org/obo/GO_0014896 | FOUND in exmo (class) | label=muscle hypertrophy | IAO_0000115=The muscle system process that results in enlargement or overgrowth of all or part of a muscle org
+closeMatch | InjuryCondition | Musculoskeletal Injury Condition | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Injury | NOT FOUND in local file |  | 
+closeMatch | MuscleAction_Isokinetic | Isokinetic Contraction | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Isokinetic_Exercise | NOT FOUND in local file |  | 
+closeMatch | IsometricStrengthExercise | Isometric Strength Exercise | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Isometric_Exercise | NOT FOUND in local file |  | 
+closeMatch | MuscleAction_Isometric | Isometric Contraction | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Isometric_Exercise | NOT FOUND in local file |  | 
+closeMatch | IsotonicStrengthExercise | Isotonic Strength Exercise | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Isotonic_Exercise | NOT FOUND in local file |  | 
+closeMatch | MuscleAction_Isotonic | Isotonic Contraction | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Isotonic_Exercise | NOT FOUND in local file |  | 
+closeMatch | MuscleGroup | Muscle or Muscle Group | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Muscle | NOT FOUND in local file |  | 
+closeMatch | AnatomicalStructure | Anatomical Structure | http://www.semanticweb.org/ontologies/2013/2/OPE.owl#Musculoskeletal_System_Part | NOT FOUND in local file |  | 
+closeMatch | BodyRegion | Body Region | https://purl.archive.org/domain/lift/BodyPart | external (LiFT) - needs web check |  | 
+closeMatch | DifficultyLevel | Difficulty / Experience Level | https://purl.archive.org/domain/lift/Difficulty | external (LiFT) - needs web check |  | 
+exactMatch | Ex_DumbbellHammerCurl | Standing Dumbbell Hammer Curl | https://purl.archive.org/domain/lift/DumbbellHammerCurl | external (LiFT) - needs web check |  | 
+closeMatch | ExerciseEquipment | Exercise Equipment | https://purl.archive.org/domain/lift/Equipment | external (LiFT) - needs web check |  | 
+closeMatch | MovementComplexity | Movement Complexity | https://purl.archive.org/domain/lift/ExerciseMovement | external (LiFT) - needs web check |  | 
+closeMatch | ExerciseType | Exercise Type | https://purl.archive.org/domain/lift/ExerciseType | external (LiFT) - needs web check |  | 
+closeMatch | ExerciseModality | Exercise Modality | https://purl.archive.org/domain/lift/Modality | external (LiFT) - needs web check |  | 
+closeMatch | MovementPattern | Movement Pattern | https://purl.archive.org/domain/lift/MovementPattern | external (LiFT) - needs web check |  | 
+closeMatch | MuscleActionType | Muscle Action Type | https://purl.archive.org/domain/lift/MuscleAction | external (LiFT) - needs web check |  | 
+closeMatch | MuscleGroup | Muscle or Muscle Group | https://purl.archive.org/domain/lift/MuscleOrMuscleGroup | external (LiFT) - needs web check |  | 
+closeMatch | TrainingProgramEntity | Training Program & Prescription Entity | https://purl.archive.org/domain/lift/Program | external (LiFT) - needs web check |  | 
+closeMatch | TrainingProgram | Training Program | https://purl.archive.org/domain/lift/Program | external (LiFT) - needs web check |  | 
+closeMatch | TrainingSession | Training Session | https://purl.archive.org/domain/lift/Session | external (LiFT) - needs web check |  | 
+closeMatch | StrengthExercise | Strength Exercise | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C154219 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_BicepsBrachii | Biceps Brachii | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32200 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_PosteriorDeltoid | Posterior Deltoid | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32447 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_LateralDeltoid | Lateral Deltoid | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32447 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_AnteriorDeltoid | Anterior Deltoid | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32447 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_ErectorSpinae | Erector Spinae | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32533 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_Obliques | Abdominal Obliques | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32559 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_GastrocnemiusSoleus | Gastrocnemius & Soleus | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32669 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_GluteusMaximus | Gluteus Maximus | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32688 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_Hamstrings | Hamstrings | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32710 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_LatissimusDorsi | Latissimus Dorsi | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C32945 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_PectoralisMajor | Pectoralis Major | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33287 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_Quadriceps | Quadriceps Femoris | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33443 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_RectusAbdominis | Rectus Abdominis | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33451 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_Rhomboids | Rhomboids | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33487 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_TransverseAbdominis | Transverse Abdominis | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33801 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_Trapezius | Trapezius | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33804 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_TricepsBrachii | Triceps Brachii | http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C33814 | external (NCIt) - needs web check |  | 
+exactMatch | Muscle_ForearmFlexors | Forearm Flexors | http://purl.obolibrary.org/obo/UBERON_0001482 | external (UBERON) - needs web check |  | 
+
+SUMMARY: {'FOUND': 44, 'NOT FOUND': 8, 'external': 32} total 84
+
+===== A13 data coverage
+exercises: 30
+by pattern: {'Pattern_SquatKneeDominant': 5, 'Pattern_HorizontalPush': 5, 'Pattern_HorizontalPull': 3, 'Pattern_UnilateralLunge': 1, 'Pattern_HipHinge': 4, 'Pattern_CoreStability': 2, 'Pattern_VerticalPull': 2, 'Pattern_ArmIsolation': 2, 'Pattern_VerticalPush': 3, 'Pattern_ExplosivePlyometric': 3}
+by level: {'Difficulty_Intermediate': 11, 'Difficulty_Beginner': 18, 'Difficulty_Advanced': 1}
+by equipment: {'Equip_BarbellAndRack': 4, 'Equip_FlatWeightBench': 1, 'Equip_None': 10, 'Equip_SturdyChairOrBedEdge': 2, 'Equip_DoorframePullUpBar': 1, 'Equip_AdjustableDumbbell': 4, 'Equip_ResistanceBand': 5, 'Equip_CableMachine': 1, 'Equip_LegPressMachine': 1, 'Equip_PlyometricBox': 1}
+muscles never PRIMARY target: ['Muscle_ErectorSpinae', 'Muscle_ForearmFlexors', 'Muscle_GastrocnemiusSoleus', 'Muscle_LateralDeltoid', 'Muscle_Obliques', 'Muscle_PosteriorDeltoid', 'Muscle_Trapezius', 'Muscle_TricepsBrachii']
+equipment never required by any exercise: ['Equip_ExerciseMat', 'Equip_Kettlebell']
+by goal: {'Goal_MaximalStrength': 11, 'Goal_MuscleHypertrophy': 24, 'Goal_MuscularEndurance': 11, 'Goal_StrengthMaintenance': 19, 'Goal_ExplosivePower': 3}
+Env_BoardingRoom_Minimal: compatible=19 patterns_missing=['Pattern_VerticalPull', 'Pattern_ExplosivePlyometric']
+Env_BoardingRoom_BodyweightOnly: compatible=9 patterns_missing=['Pattern_HorizontalPull', 'Pattern_UnilateralLunge', 'Pattern_VerticalPull', 'Pattern_ArmIsolation', 'Pattern_ExplosivePlyometric']
+Env_HotelRoom_Travel: compatible=13 patterns_missing=['Pattern_UnilateralLunge', 'Pattern_VerticalPull', 'Pattern_ExplosivePlyometric']
+Ctx_BoardingRoom_RamadanMidday: suitable=17 by pattern={'Pattern_SquatKneeDominant': 3, 'Pattern_CoreStability': 2, 'Pattern_HorizontalPush': 4, 'Pattern_ArmIsolation': 2, 'Pattern_HorizontalPull': 2, 'Pattern_HipHinge': 3, 'Pattern_VerticalPush': 1}
+Ctx_BoardingRoomBodyweight_RamadanPreIftar: suitable=9 by pattern={'Pattern_SquatKneeDominant': 2, 'Pattern_CoreStability': 2, 'Pattern_HipHinge': 2, 'Pattern_HorizontalPush': 2, 'Pattern_VerticalPush': 1}
+joint stress coverage: {'Joint_Knee': 9, 'Joint_LumbarSpine': 4, 'Joint_Shoulder': 6, 'Joint_Wrist': 4, 'Joint_Elbow': 1, 'Joint_Ankle': 2}
+exercises with NO joint stress listed: 12

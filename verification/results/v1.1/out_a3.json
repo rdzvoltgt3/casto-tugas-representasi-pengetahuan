@@ -1,0 +1,74 @@
+{
+ "raw_stco.ttl": {
+  "conforms": true,
+  "violations": 0,
+  "focus_nodes": {
+   "StrengthExerciseShape": 30,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ },
+ "inferred_stco-inferred.ttl": {
+  "conforms": true,
+  "violations": 0,
+  "focus_nodes": {
+   "StrengthExerciseShape": 30,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ },
+ "neg1_ExerciseType_RPE15_noDims": {
+  "conforms": false,
+  "violations": 19,
+  "focus_nodes": {
+   "StrengthExerciseShape": 31,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ },
+ "neg2_StrengthExercise_RPE15": {
+  "conforms": false,
+  "violations": 19,
+  "focus_nodes": {
+   "StrengthExerciseShape": 31,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ },
+ "neg3_repsMin_gt_repsMax": {
+  "conforms": false,
+  "violations": 1,
+  "focus_nodes": {
+   "StrengthExerciseShape": 30,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ },
+ "neg4_floorArea_string": {
+  "conforms": false,
+  "violations": 1,
+  "focus_nodes": {
+   "StrengthExerciseShape": 30,
+   "SpatialEnvironmentContextShape": 6,
+   "PhysiologicalTemporalContextShape": 5,
+   "TrainingContextShape": 5,
+   "PractitionerShape": 4,
+   "ExercisePrescriptionShape": 7
+  }
+ }
+}

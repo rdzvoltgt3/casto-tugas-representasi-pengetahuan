@@ -1,0 +1,180 @@
+# =============================================================================
+# STCO — Strength Training Context-Aware Ontology
+# DL-Safe SWRL Rule Specification (R1-R14; 23 rule clauses as executed by apply_rules.py) — v1.1
+# =============================================================================
+# Base Prefix: stco: <https://purl.org/stco/ontology#>
+# Built-ins:   swrlb: <http://www.w3.org/2003/11/swrlb#>
+# Execution:   Evaluated by Pellet (OWL 2 DL + DL-Safe SWRL Built-ins)
+#              Note: Core OWL 2 DL ontology (stco.owl) remains 100% compatible
+#              with HermiT; SWRL rules with swrlb:* built-ins are modularized
+#              into stco-with-rules.owl and materialized into stco-inferred.owl.
+# =============================================================================
+
+# --- GROUP A: SPATIAL, EQUIPMENT, & ACOUSTIC-IMPACT REASONING (GENERAL) ---
+
+[R1_SpatialDimensionsMatch]
+# Latihan memenuhi dimensi fisik lingkungan bila luas lantai dan tinggi plafon mencukupi.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+requiredFloorAreaSqm(?e, ?reqArea) ^ usableFloorAreaSqm(?env, ?availArea) ^
+requiredCeilingClearanceM(?e, ?reqCeil) ^ ceilingHeightM(?env, ?availCeil) ^
+swrlb:lessThanOrEqual(?reqArea, ?availArea) ^
+swrlb:lessThanOrEqual(?reqCeil, ?availCeil)
+-> satisfiesSpatialDimensionsOf(?e, ?env)
+
+[R2_EquipmentBodyweightUniversal]
+# Latihan berat badan murni tanpa peralatan eksternal otomatis memenuhi syarat alat ruang mana pun.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+requiresNoExternalEquipment(?e, true)
+-> satisfiesEquipmentOf(?e, ?env)
+
+[R3_EquipmentAvailableMatch]
+# Latihan beralat memenuhi syarat alat bila alat utamanya tersedia pada lingkungan latihan.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+requiresPrimaryEquipment(?e, ?eq) ^ hasAvailableEquipment(?env, ?eq)
+-> satisfiesEquipmentOf(?e, ?env)
+
+[R4_AcousticAndImpactCompliance]
+# Latihan memenuhi batas akustik & benturan lantai ruang bila peringkatnya tidak melebihi batas lingkungan.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+hasNoiseLevel(?e, ?nl) ^ hasSeverityRank(?nl, ?eNoise) ^ maxAllowedNoiseRank(?env, ?maxNoise) ^
+hasImpactLevel(?e, ?il) ^ hasSeverityRank(?il, ?eImp) ^ maxAllowedImpactRank(?env, ?maxImp) ^
+swrlb:lessThanOrEqual(?eNoise, ?maxNoise) ^
+swrlb:lessThanOrEqual(?eImp, ?maxImp)
+-> satisfiesAcousticImpactOf(?e, ?env)
+
+[R5_FullSpatialCompatibility]
+# Kompatibilitas spasial penuh tercapai bila dimensi, ketersediaan alat, dan akustik/benturan terpenuhi.
+satisfiesSpatialDimensionsOf(?e, ?env) ^
+satisfiesEquipmentOf(?e, ?env) ^
+satisfiesAcousticImpactOf(?e, ?env)
+-> isSpatiallyCompatibleWith(?e, ?env)
+
+[R6a_SpatialIncompatibility_FloorOverflow]
+# Ketidakcocokan spasial terdeteksi bila kebutuhan luas lantai latihan melebihi luas lantai efektif ruang.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+requiredFloorAreaSqm(?e, ?reqArea) ^ usableFloorAreaSqm(?env, ?availArea) ^
+swrlb:greaterThan(?reqArea, ?availArea)
+-> isSpatiallyIncompatibleWith(?e, ?env)
+
+[R6b_SpatialIncompatibility_ImpactOverflow]
+# Ketidakcocokan spasial terdeteksi bila benturan latihan melebihi toleransi ruang (kebisingan: lihat R6d).
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+hasImpactLevel(?e, ?il) ^ hasSeverityRank(?il, ?eImp) ^ maxAllowedImpactRank(?env, ?maxImp) ^
+swrlb:greaterThan(?eImp, ?maxImp)
+-> isSpatiallyIncompatibleWith(?e, ?env)
+
+[R6c_SpatialIncompatibility_CeilingOverflow]   # [PATCH v1.1]
+# Ketidakcocokan spasial bila kebutuhan tinggi plafon melebihi tinggi plafon ruang.
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+requiredCeilingClearanceM(?e, ?reqCeil) ^ ceilingHeightM(?env, ?availCeil) ^
+swrlb:greaterThan(?reqCeil, ?availCeil)
+-> isSpatiallyIncompatibleWith(?e, ?env)
+
+[R6d_SpatialIncompatibility_NoiseOverflow]   # [PATCH v1.1]
+# Ketidakcocokan spasial bila kebisingan latihan melebihi toleransi ruang (sebelumnya hanya benturan).
+StrengthExercise(?e) ^ SpatialEnvironmentContext(?env) ^
+hasNoiseLevel(?e, ?nl) ^ hasSeverityRank(?nl, ?eNoise) ^ maxAllowedNoiseRank(?env, ?maxNoise) ^
+swrlb:greaterThan(?eNoise, ?maxNoise)
+-> isSpatiallyIncompatibleWith(?e, ?env)
+
+# CATATAN: ketiadaan alat tidak dapat dideduksi dengan SWRL DL-safe (tanpa negasi); konsumen (Tahap 2)
+# memeriksa ketersediaan alat secara closed-world.
+
+# --- GROUP B: PHYSIOLOGICAL-TEMPORAL & DRY FASTING REASONING (GENERAL) ---
+
+[R7_PhysiologicalCompatibility]
+# Latihan aman secara fisiologis bila RPE bawaan dan risiko dehidrasinya berada di dalam ambang konteks.
+StrengthExercise(?e) ^ PhysiologicalTemporalContext(?phys) ^
+defaultRPE(?e, ?rpe) ^ recommendedMaxRPE(?phys, ?maxRpe) ^
+hasHydrationRisk(?e, ?hr) ^ hasSeverityRank(?hr, ?eHyd) ^ maxAllowedHydrationRiskRank(?phys, ?maxHyd) ^
+swrlb:lessThanOrEqual(?rpe, ?maxRpe) ^
+swrlb:lessThanOrEqual(?eHyd, ?maxHyd)
+-> isPhysiologicallyCompatibleWith(?e, ?phys)
+
+[R8_PhysiologicalContraindication_DryFasting]
+# Pada puasa kering (tanpa akses cairan), latihan berisiko dehidrasi melampaui ambang dikontraindikasikan.
+StrengthExercise(?e) ^ PhysiologicalTemporalContext(?phys) ^
+isFastingState(?phys, true) ^ allowsFluidIntake(?phys, false) ^
+hasHydrationRisk(?e, ?hr) ^ hasSeverityRank(?hr, ?eHyd) ^ maxAllowedHydrationRiskRank(?phys, ?maxHyd) ^
+swrlb:greaterThan(?eHyd, ?maxHyd)
+-> isPhysiologicallyContraindicatedIn(?e, ?phys)
+
+[R8b_PhysiologicalContraindication_DryFastingRPE]   # [PATCH v1.1]
+# Pada puasa kering, latihan dengan RPE bawaan di atas batas RPE konteks dikontraindikasikan.
+StrengthExercise(?e) ^ PhysiologicalTemporalContext(?phys) ^
+isFastingState(?phys, true) ^ allowsFluidIntake(?phys, false) ^
+defaultRPE(?e, ?rpe) ^ recommendedMaxRPE(?phys, ?maxRpe) ^
+swrlb:greaterThan(?rpe, ?maxRpe)
+-> isPhysiologicallyContraindicatedIn(?e, ?phys)
+
+# --- GROUP C: COMPOSITE CONTEXT SUITABILITY, ADAPTATION & SUBSTITUTION ---
+
+[R9_CompositeContextSuitability]
+# Latihan layak pada konteks gabungan bila kompatibel secara spasial DAN kompatibel secara fisiologis.
+TrainingContext(?ctx) ^
+hasSpatialContext(?ctx, ?env) ^ hasPhysiologicalContext(?ctx, ?phys) ^
+isSpatiallyCompatibleWith(?e, ?env) ^ isPhysiologicallyCompatibleWith(?e, ?phys)
+-> isSuitableForContext(?e, ?ctx)
+
+[R10a_Adaptation_DryFastingBaseline]
+# Konteks yang melibatkan puasa kering otomatis merekomendasikan pengurangan volume, batas RPE, dan istirahat panjang.
+TrainingContext(?ctx) ^ hasPhysiologicalContext(?ctx, ?phys) ^
+isFastingState(?phys, true) ^ allowsFluidIntake(?phys, false)
+-> recommendsAdaptation(?ctx, Adapt_ReduceVolume30Pct) ^
+   recommendsAdaptation(?ctx, Adapt_CapRPEAt7) ^
+   recommendsAdaptation(?ctx, Adapt_ExtendRestInterval120s)
+
+[R10b_Adaptation_DryFastingMiddayWindow]
+# Bila sisa waktu menuju rehidrasi > 1.5 jam [PATCH v1.1; sebelumnya > 3 jam sehingga (1.5, 3] tak tertangani], rekomendasikan penghindaran latihan pemicu keringat tinggi.
+TrainingContext(?ctx) ^ hasPhysiologicalContext(?ctx, ?phys) ^
+isFastingState(?phys, true) ^ allowsFluidIntake(?phys, false) ^
+hoursUntilRehydration(?phys, ?hrs) ^ swrlb:greaterThan(?hrs, 1.5)
+-> recommendsAdaptation(?ctx, Adapt_AvoidHighSweatMiddayWindow)
+
+[R10c_Adaptation_DryFastingPreIftarWindow]
+# Bila sisa waktu menuju rehidrasi <= 1.5 jam (menjelang berbuka), rekomendasikan pemanfaatan jendela moderat pra-berbuka.
+TrainingContext(?ctx) ^ hasPhysiologicalContext(?ctx, ?phys) ^
+isFastingState(?phys, true) ^ allowsFluidIntake(?phys, false) ^
+hoursUntilRehydration(?phys, ?hrs) ^ swrlb:lessThanOrEqual(?hrs, 1.5)
+-> recommendsAdaptation(?ctx, Adapt_PreIftarModerateWindow)
+
+[R10d_Adaptation_ConstrainedIndoorTempo]
+# Konteks pada ruang dalam ruangan terbatas (<= 6.0 m2) otomatis merekomendasikan kontrol tempo eksentrik & akustik.
+TrainingContext(?ctx) ^ hasSpatialContext(?ctx, ?env) ^
+IndoorEnvironment(?env) ^ usableFloorAreaSqm(?env, ?area) ^ swrlb:lessThanOrEqual(?area, 6.0)
+-> recommendsAdaptation(?ctx, Adapt_ControlledTempoLowNoise)
+
+[R11_ContextualExerciseSubstitution]
+# Bila latihan e1 tak kompatibel secara spasial dengan lingkungan konteks, sementara e2 layak di konteks tersebut
+# dengan pola gerak dan otot primer yang sama, maka e2 diinferensikan sebagai substitusi kontekstual bagi e1.
+StrengthExercise(?e1) ^ StrengthExercise(?e2) ^
+TrainingContext(?ctx) ^ hasSpatialContext(?ctx, ?env) ^
+isSpatiallyIncompatibleWith(?e1, ?env) ^
+isSuitableForContext(?e2, ?ctx) ^
+hasMovementPattern(?e1, ?mp) ^ hasMovementPattern(?e2, ?mp) ^
+targetsPrimaryMuscle(?e1, ?m) ^ targetsPrimaryMuscle(?e2, ?m)
+-> hasContextualSubstitute(?e1, ?e2)
+
+# --- GROUP D: PRACTITIONER SAFETY, LEVEL MATCH & RECOMMENDER CONSUMABILITY ---
+
+[R12_SkillLevelAppropriateness]
+# Latihan sesuai tingkat kemahiran bila peringkat pengalaman praktisi >= tingkat kesulitan latihan.
+Practitioner(?p) ^ hasExperienceLevel(?p, ?plvl) ^ hasLevelRank(?plvl, ?pRank) ^
+StrengthExercise(?e) ^ hasDifficultyLevel(?e, ?elvl) ^ hasLevelRank(?elvl, ?eRank) ^
+swrlb:greaterThanOrEqual(?pRank, ?eRank)
+-> isSkillAppropriateFor(?e, ?p)
+
+[R13_InjuryContraindication]
+# Latihan dikontraindikasikan bagi praktisi bila membebani sendi yang terdampak oleh cedera praktisi.
+Practitioner(?p) ^ hasInjuryCondition(?p, ?inj) ^ affectsAnatomicalJoint(?inj, ?j) ^
+StrengthExercise(?e) ^ placesHighStressOnJoint(?e, ?j)
+-> isContraindicatedForPractitioner(?e, ?p)
+
+[R14_CandidateExerciseInference]
+# Latihan menjadi kandidat rekomendasi bagi praktisi bila mendukung tujuan, sesuai kemahiran, dan layak di konteks aktif.
+# PERHATIAN: R14 BELUM menyaring kontraindikasi cedera (negasi tidak tersedia di SWRL DL-safe).
+# Konsumen WAJIB menyaring dengan FILTER NOT EXISTS { ?p stco:hasContraindicatedExercise ?e } (lihat cq07/cq17).
+Practitioner(?p) ^ hasTrainingGoal(?p, ?g) ^ operatesInContext(?p, ?ctx) ^
+StrengthExercise(?e) ^ supportsTrainingGoal(?e, ?g) ^
+isSuitableForContext(?e, ?ctx) ^ isSkillAppropriateFor(?e, ?p)
+-> isCandidateExerciseFor(?e, ?p)

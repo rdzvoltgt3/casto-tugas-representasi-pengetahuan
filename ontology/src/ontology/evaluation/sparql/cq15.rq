@@ -1,0 +1,17 @@
+# CQ15 [CQG4 — GAP CQ]: Perbandingan jumlah dan daftar latihan yang layak pada ruang kamar kos yang sama
+# antara siang hari bulan Ramadan (puasa kering) vs malam pasca-berbuka (terhidrasi).
+# Tidak dapat dijawab oleh LiFT, OPE, PACO, maupun EXMO.
+PREFIX stco: <https://purl.org/stco/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?contextLabel ?maxRPE (COUNT(DISTINCT ?ex) AS ?suitableCount)
+WHERE {
+  VALUES ?ctx { stco:Ctx_BoardingRoom_RamadanMidday stco:Ctx_BoardingRoom_RamadanPostIftar }
+  ?ctx rdfs:label ?contextLabel ;
+       stco:hasPhysiologicalContext ?phys ;
+       stco:hasSuitableExercise ?ex .
+  ?phys stco:recommendedMaxRPE ?maxRPE .
+  FILTER(LANG(?contextLabel) = "en")
+}
+GROUP BY ?contextLabel ?maxRPE
+ORDER BY ?maxRPE
