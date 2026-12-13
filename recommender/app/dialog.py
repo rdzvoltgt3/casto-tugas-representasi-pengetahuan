@@ -15,7 +15,7 @@ QUESTIONS = {
     "space": ("Kamu latihan di mana, dan berapa luas lantai kosong yang bisa dipakai? (contoh: “kamar kos 3x3”, “lantai kosong 2 m²”, “di gym”)",
               ["Kamar kos 3x3 m", "Lantai kosong 2 m²", "Di gym", "Di rumah, ruang luas"]),
     "equipment": ("Alat apa saja yang kamu punya?", ["Tanpa alat", "Resistance band", "Dumbbell", "Band dan dumbbell", "Matras dan kursi"]),
-    "fasting": ("Apakah kamu sedang berpuasa saat jam latihan?", ["Ya, puasa Ramadan", "Tidak puasa", "Puasa tapi boleh minum"]),
+    "fasting": ("Apakah kamu sedang berpuasa saat jam latihan?", ["Ya, puasa", "Tidak puasa"]),
     "train_time": ("Jam berapa kamu berencana latihan? (Magrib bawaan 18:00, bisa diubah: “magrib 17.55”)",
                    ["Jam 10 pagi", "Jam 3 sore", "Menjelang buka", "Setelah tarawih"]),
     "level": ("Bagaimana pengalaman latihan kekuatanmu?", ["Pemula", "Menengah", "Lanjut"]),
@@ -104,6 +104,8 @@ def describe(kb: KB, slots: dict, keys: list[str]) -> str:
             v = f"{v:g} m²"
         elif k == "ceiling_m":
             v = f"{v:g} m"
+        elif k == "hours_until_rehydration":
+            v = f"±{v:g} jam"
         elif k in ("fluid_allowed", "ramadan_evening"):
             if not v:
                 continue

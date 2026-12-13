@@ -41,7 +41,7 @@
         </fieldset>
         <fieldset><legend>Alat yang tersedia</legend><div id="f-equipment" class="checks"></div></fieldset>
         <fieldset><legend>Kondisi</legend>
-          <label>Puasa <select name="fasting"><option value="false">Tidak</option><option value="true">Ya, puasa Ramadan</option><option value="if">Puasa, boleh minum</option></select></label>
+          <label>Puasa <select name="fasting"><option value="false">Tidak</option><option value="true">Ya, puasa</option></select></label>
           <label>Jam latihan <input name="train_time" type="time"></label>
           <label>Waktu Magrib <input name="magrib" type="time"></label>
           <label>Durasi maksimal (menit) <input name="duration_min" type="number" min="10" max="180" placeholder="otomatis"></label>
@@ -59,10 +59,11 @@
 
   <section class="right" aria-label="Hasil">
     <div class="plan-wrap">
-      <figure class="plan">
-        <svg id="plan" viewBox="0 0 470 300" role="img" aria-labelledby="plancap"></svg>
-        <figcaption id="plancap">Denah lantai bebas. Pilih latihan untuk melihat jejak ruangnya.</figcaption>
-      </figure>
+      <div class="fit" aria-live="polite">
+        <h3 id="fit-title" class="fit-title">Kebutuhan ruang</h3>
+        <dl id="fit" class="fit-rows"></dl>
+        <p id="plancap" class="fit-note">Pilih latihan di daftar sesi untuk melihat kebutuhan lantai dan plafonnya.</p>
+      </div>
       <dl id="ctx" class="ctx"></dl>
     </div>
 

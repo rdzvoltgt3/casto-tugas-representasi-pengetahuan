@@ -9,8 +9,6 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids) if (k !== null && k !== undefined) n.append(k.nodeType ? k : document.createTextNode(String(k)));
   return n;
 };
-const SVGNS = "http://www.w3.org/2000/svg";
-const sv = (tag, attrs) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
 
 let sessionId = null, lastResult = null, selected = null;
 
@@ -70,7 +68,7 @@ $("#manual").addEventListener("submit", async (e) => {
   const f = new FormData(e.target), body = {};
   const num = (k) => { const v = f.get(k); if (v !== null && v !== "") body[k] = Number(v); };
   body.place = f.get("place"); ["floor_area_m2", "room_area_m2", "ceiling_m", "noise_tolerance", "duration_min"].forEach(num);
-  const fast = f.get("fasting"); body.fasting = fast !== "false"; body.fluid_allowed = fast === "if";
+  body.fasting = f.get("fasting") === "true"; body.fluid_allowed = false;
   if (body.fasting && f.get("train_time")) body.train_time = f.get("train_time");
   if (f.get("magrib")) body.magrib = f.get("magrib");
   body.level = f.get("level"); body.equipment = f.getAll("equipment"); body.goals = f.getAll("goals"); body.injuries = f.getAll("injuries");
@@ -134,46 +132,30 @@ function render(res) {
   select(s.items[0] || null);
 }
 
-// ---------------- floor plan: free floor as 30x30 cm ceramic tiles + footprint + ceiling gauge
+// ---------------- space fit: floor area and ceiling requirement as text only
 function select(ex) {
   selected = ex;
   document.querySelectorAll(".session li").forEach((li) => li.setAttribute("aria-current", ex && li.dataset.id === ex.id ? "true" : "false"));
   drawPlan();
 }
 function drawPlan() {
-  const svg = $("#plan"); svg.replaceChildren();
+  const dl = $("#fit"); dl.replaceChildren();
   if (!lastResult) return;
   const area = lastResult.context.space.floor_m2, ceil = lastResult.context.space.ceiling_m;
-  const side = Math.sqrt(area), fside = selected ? Math.sqrt(selected.floor_m2) : 0;
-  const extent = Math.max(side, fside, 1), px = 250 / extent, ox = 20, oy = 25, tile = 0.3;
-  svg.append(sv("rect", { x: ox, y: oy, width: side * px, height: side * px, fill: "#FBFCFC", stroke: "#1D2940", "stroke-width": 2 }));
-  for (let t = tile; t < side - 1e-6; t += tile) {
-    svg.append(sv("line", { x1: ox + t * px, y1: oy, x2: ox + t * px, y2: oy + side * px, stroke: "#C3CED6", "stroke-width": 1 }));
-    svg.append(sv("line", { x1: ox, y1: oy + t * px, x2: ox + side * px, y2: oy + t * px, stroke: "#C3CED6", "stroke-width": 1 }));
+  const row = (k, need, have, ok, okText, badText) => {
+    dl.append(el("dt", {}, k));
+    dl.append(el("dd", {}, `butuh ${need}, tersedia ${have} `, el("span", { class: ok ? "ok" : "bad" }, ok ? okText : badText)));
+  };
+  if (!selected) {
+    $("#fit-title").textContent = "Ruang yang tersedia";
+    dl.append(el("dt", {}, "Lantai bebas"), el("dd", {}, `${area} m²`), el("dt", {}, "Plafon"), el("dd", {}, `${ceil} m`));
+    $("#plancap").textContent = "Pilih latihan di daftar sesi untuk melihat kebutuhan lantai dan plafonnya.";
+    return;
   }
-  const label = sv("text", { x: ox, y: 16, fill: "#5A677D", "font-size": 12 });
-  label.textContent = `Lantai bebas ${area} m² (ubin 30×30 cm)`; svg.append(label);
-  let fits = true;
-  if (selected) {
-    fits = selected.floor_m2 <= area;
-    const col = fits ? "#17806F" : "#9C4436";
-    svg.append(sv("rect", { class: "fp", x: ox + 3, y: oy + 3, width: Math.max(4, fside * px - 6), height: Math.max(4, fside * px - 6),
-      fill: col, "fill-opacity": 0.22, stroke: col, "stroke-width": 2.5, "stroke-dasharray": fits ? "0" : "6 4" }));
-    const t = sv("text", { x: ox + 8, y: oy + side * px + 18 > 295 ? oy + 20 : oy + Math.min(side, fside) * px + 18, fill: col, "font-size": 13, "font-weight": 700 });
-    t.textContent = `${selected.label}: butuh ${selected.floor_m2} m²`; svg.append(t);
-  }
-  // ceiling gauge
-  const gx = 320, gy = 25, gh = 250, scale = gh / Math.max(3.5, ceil + 0.3);
-  svg.append(sv("rect", { x: gx, y: gy, width: 24, height: gh, fill: "#EEF2F5", stroke: "#B7C3CC" }));
-  svg.append(sv("rect", { x: gx, y: gy + gh - ceil * scale, width: 24, height: ceil * scale, fill: "#C3CED6" }));
-  const cl = sv("text", { x: gx + 30, y: gy + gh - ceil * scale + 4, fill: "#1D2940", "font-size": 12 }); cl.textContent = `plafon ${ceil} m`; svg.append(cl);
-  if (selected) {
-    const ok = selected.ceiling_m <= ceil, y = gy + gh - selected.ceiling_m * scale, col = ok ? "#17806F" : "#9C4436";
-    svg.append(sv("line", { x1: gx - 6, y1: y, x2: gx + 30, y2: y, stroke: col, "stroke-width": 3 }));
-    const tl = sv("text", { x: gx + 30, y: y + 16, fill: col, "font-size": 12 }); tl.textContent = `butuh ${selected.ceiling_m} m`; svg.append(tl);
-  }
-  $("#plancap").textContent = selected
-    ? `${selected.label}: ${fits ? "muat" : "tidak muat"} di lantai bebas, ${selected.ceiling_m <= ceil ? "plafon cukup" : "plafon terlalu rendah"}.`
-    : "Denah lantai bebas. Pilih latihan untuk melihat jejak ruangnya.";
+  const fits = selected.floor_m2 <= area, tall = selected.ceiling_m <= ceil;
+  $("#fit-title").textContent = selected.label;
+  row("Lantai", `${selected.floor_m2} m²`, `${area} m²`, fits, "(muat)", "(tidak muat)");
+  row("Plafon", `${selected.ceiling_m} m`, `${ceil} m`, tall, "(cukup)", "(terlalu rendah)");
+  $("#plancap").textContent = `${selected.label} ${fits && tall ? "bisa dilakukan" : "tidak bisa dilakukan"} di ruang ini.`;
 }
 loadMeta();
